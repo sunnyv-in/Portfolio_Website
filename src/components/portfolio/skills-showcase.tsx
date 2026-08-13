@@ -114,8 +114,8 @@ export function SkillsShowcase() {
   const [activeCategory, setActiveCategory] = useState("languages");
 
   const active =
-    categories.find((category) => category.id === activeCategory) ??
-    categories[0];
+  categories.find((category) => category.id === activeCategory) ??
+  categories[0]!;
 
   return (
     <section id="skills" className="skills-showcase">
