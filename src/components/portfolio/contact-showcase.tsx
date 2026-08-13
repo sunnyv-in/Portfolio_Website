@@ -10,19 +10,47 @@ const LINKEDIN_URL = "https://www.linkedin.com/";
 export function ContactShowcase() {
   const [submitted, setSubmitted] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
 
-    // Temporary UI confirmation.
-    // We will connect the form to an email service later.
+  const form = event.currentTarget;
+  const formData = new FormData(form);
+
+  const name = String(formData.get("name") ?? "").trim();
+  const email = String(formData.get("email") ?? "").trim();
+  const message = String(formData.get("message") ?? "").trim();
+
+  try {
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        message,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Failed to send message.");
+    }
+
     setSubmitted(true);
-
-    event.currentTarget.reset();
+    form.reset();
 
     window.setTimeout(() => {
       setSubmitted(false);
     }, 4000);
+  } catch (error) {
+    console.error("Contact form error:", error);
+
+    alert("Sorry, your message could not be sent. Please try again.");
   }
+}
 
   return (
     <section id="contact" className="contact-showcase">
@@ -159,10 +187,10 @@ export function ContactShowcase() {
               {/* SUCCESS MESSAGE */}
 
               {submitted && (
-                <p className="contact-form__success">
-                  Thanks — your message is ready to be connected.
-                </p>
-              )}
+  <p className="contact-form__success">
+    Thanks — your message has been sent successfully.
+  </p>
+)}
 
             </form>
           </div>
