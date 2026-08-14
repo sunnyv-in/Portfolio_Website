@@ -37,11 +37,9 @@ type CardStyle = CSSProperties & {
   "--card-opacity"?: string;
 };
 
-const clamp = (value: number, min: number, max: number) =>
-  Math.min(Math.max(value, min), max);
+const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
 
-const mod = (value: number, length: number) =>
-  ((value % length) + length) % length;
+const mod = (value: number, length: number) => ((value % length) + length) % length;
 
 /**
  * Converts project image values into URLs that work
@@ -73,9 +71,7 @@ const getProjectImage = (image: string) => {
   return `/projects/${path}`;
 };
 
-export default function ProjectGallery({
-  projects,
-}: ProjectGalleryProps) {
+export default function ProjectGallery({ projects }: ProjectGalleryProps) {
   const [offset, setOffset] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -108,20 +104,17 @@ export default function ProjectGallery({
       const difference = target - current;
 
       if (Math.abs(difference) > 0.0001) {
-        currentOffset.current =
-          current + difference * 0.16;
+        currentOffset.current = current + difference * 0.16;
       } else {
         currentOffset.current = target;
       }
 
       setOffset(currentOffset.current);
 
-      animationFrame.current =
-        requestAnimationFrame(animate);
+      animationFrame.current = requestAnimationFrame(animate);
     };
 
-    animationFrame.current =
-      requestAnimationFrame(animate);
+    animationFrame.current = requestAnimationFrame(animate);
 
     return () => {
       if (animationFrame.current !== null) {
@@ -141,8 +134,7 @@ export default function ProjectGallery({
       return;
     }
 
-    targetOffset.current =
-      Math.round(targetOffset.current);
+    targetOffset.current = Math.round(targetOffset.current);
   }, [total]);
 
   /*
@@ -151,10 +143,7 @@ export default function ProjectGallery({
    * -------------------------------------------------------
    */
 
-  const activeIndex =
-    total > 0
-      ? mod(Math.round(offset), total)
-      : 0;
+  const activeIndex = total > 0 ? mod(Math.round(offset), total) : 0;
 
   const activeProject = projects[activeIndex];
 
@@ -182,21 +171,13 @@ export default function ProjectGallery({
     (event: WheelEvent<HTMLDivElement>) => {
       event.preventDefault();
 
-      if (
-        Math.abs(event.deltaY) < 1 &&
-        Math.abs(event.deltaX) < 1
-      ) {
+      if (Math.abs(event.deltaY) < 1 && Math.abs(event.deltaX) < 1) {
         return;
       }
 
-      const delta =
-        event.deltaY || event.deltaX;
+      const delta = event.deltaY || event.deltaX;
 
-      targetOffset.current += clamp(
-        delta * 0.0035,
-        -0.75,
-        0.75,
-      );
+      targetOffset.current += clamp(delta * 0.0035, -0.75, 0.75);
 
       if (wheelTimeout.current) {
         clearTimeout(wheelTimeout.current);
@@ -228,16 +209,10 @@ export default function ProjectGallery({
       }
     };
 
-    window.addEventListener(
-      "keydown",
-      handleKeyDown,
-    );
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.removeEventListener(
-        "keydown",
-        handleKeyDown,
-      );
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [next, previous]);
 
@@ -247,13 +222,8 @@ export default function ProjectGallery({
    * -------------------------------------------------------
    */
 
-  const handlePointerDown = (
-    event: PointerEvent<HTMLDivElement>,
-  ) => {
-    if (
-      event.pointerType === "mouse" &&
-      event.button !== 0
-    ) {
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) {
       return;
     }
 
@@ -262,9 +232,7 @@ export default function ProjectGallery({
     lastPointerX.current = event.clientX;
     pointerDistance.current = 0;
 
-    event.currentTarget.setPointerCapture(
-      event.pointerId,
-    );
+    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   /*
@@ -276,37 +244,28 @@ export default function ProjectGallery({
    * -------------------------------------------------------
    */
 
-  const handlePointerMove = (
-    event: PointerEvent<HTMLDivElement>,
-  ) => {
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!isDragging) {
       return;
     }
 
-    const movement =
-      event.clientX - lastPointerX.current;
+    const movement = event.clientX - lastPointerX.current;
 
-    pointerDistance.current +=
-      Math.abs(movement);
+    pointerDistance.current += Math.abs(movement);
 
-    lastPointerX.current =
-      event.clientX;
+    lastPointerX.current = event.clientX;
 
     /*
      * Higher divisor = slower movement.
      * 180 keeps the carousel controlled.
      */
-    targetOffset.current +=
-      -movement / 180;
+    targetOffset.current += -movement / 180;
 
     /*
      * Keep cards visually close to cursor
      * while dragging.
      */
-    currentOffset.current +=
-      (targetOffset.current -
-        currentOffset.current) *
-      0.65;
+    currentOffset.current += (targetOffset.current - currentOffset.current) * 0.65;
 
     setOffset(currentOffset.current);
   };
@@ -317,9 +276,7 @@ export default function ProjectGallery({
    * -------------------------------------------------------
    */
 
-  const handlePointerUp = (
-    event: PointerEvent<HTMLDivElement>,
-  ) => {
+  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
     if (!isDragging) {
       return;
     }
@@ -327,9 +284,7 @@ export default function ProjectGallery({
     setIsDragging(false);
 
     try {
-      event.currentTarget.releasePointerCapture(
-        event.pointerId,
-      );
+      event.currentTarget.releasePointerCapture(event.pointerId);
     } catch {
       // Pointer capture may already be released.
     }
@@ -348,10 +303,7 @@ export default function ProjectGallery({
    * -------------------------------------------------------
    */
 
-  const handleCardClick = (
-    event: MouseEvent<HTMLButtonElement>,
-    index: number,
-  ) => {
+  const handleCardClick = (event: MouseEvent<HTMLButtonElement>, index: number) => {
     /*
      * If this was actually a drag,
      * don't treat it as a click.
@@ -361,14 +313,11 @@ export default function ProjectGallery({
       return;
     }
 
-    const roundedOffset =
-      Math.round(targetOffset.current);
+    const roundedOffset = Math.round(targetOffset.current);
 
-    const currentIndex =
-      mod(roundedOffset, total);
+    const currentIndex = mod(roundedOffset, total);
 
-    let difference =
-      index - currentIndex;
+    let difference = index - currentIndex;
 
     if (difference > total / 2) {
       difference -= total;
@@ -382,8 +331,7 @@ export default function ProjectGallery({
      * Move clicked card to center.
      */
     if (difference !== 0) {
-      targetOffset.current +=
-        difference;
+      targetOffset.current += difference;
     }
   };
 
@@ -393,15 +341,12 @@ export default function ProjectGallery({
    * -------------------------------------------------------
    */
 
-  const getCardStyle = (
-    index: number,
-  ): CardStyle => {
+  const getCardStyle = (index: number): CardStyle => {
     if (total === 0) {
       return {};
     }
 
-    let relative =
-      index - offset;
+    let relative = index - offset;
 
     /*
      * Circular wrapping.
@@ -414,15 +359,13 @@ export default function ProjectGallery({
       relative += total;
     }
 
-    const abs =
-      Math.abs(relative);
+    const abs = Math.abs(relative);
 
     /*
      * Cards farther than this are still
      * technically present but visually faded.
      */
-    const visibleDistance =
-      Math.min(abs, 4);
+    const visibleDistance = Math.min(abs, 4);
 
     /*
      * Circular path.
@@ -430,28 +373,21 @@ export default function ProjectGallery({
      * Smaller radiusX keeps cards
      * closer to the center.
      */
-    const angleStep =
-  Math.PI / 6;
+    const angleStep = Math.PI / 6;
 
-const angle =
-  relative * angleStep;
+    const angle = relative * angleStep;
 
-const radiusX = 520;
-const radiusY = 55;
+    const radiusX = 520;
+    const radiusY = 55;
 
-    const x =
-      Math.sin(angle) * radiusX;
+    const x = Math.sin(angle) * radiusX;
 
-    const y =
-      (1 - Math.cos(angle)) *
-      radiusY;
+    const y = (1 - Math.cos(angle)) * radiusY;
 
     /*
      * Depth.
      */
-    const z =
-      Math.cos(angle) * 160 -
-      abs * 18;
+    const z = Math.cos(angle) * 160 - abs * 18;
 
     /*
      * Center card is largest.
@@ -459,34 +395,17 @@ const radiusY = 55;
      * Side cards remain clearly visible
      * without becoming huge.
      */
-    const scale =
-      abs < 0.05
-        ? 1
-        : clamp(
-            0.78 -
-              abs * 0.075,
-            0.54,
-            0.78,
-          );
+    const scale = abs < 0.05 ? 1 : clamp(0.78 - abs * 0.075, 0.54, 0.78);
 
     /*
      * Rotate cards toward the curve.
      */
-    const rotate =
-      -Math.sin(angle) * 22;
+    const rotate = -Math.sin(angle) * 22;
 
     /*
      * Fade only the farthest cards.
      */
-    const opacity =
-      abs <= 1
-        ? 1
-        : clamp(
-            1 -
-              (abs - 1) * 0.22,
-            0.3,
-            1,
-          );
+    const opacity = abs <= 1 ? 1 : clamp(1 - (abs - 1) * 0.22, 0.3, 1);
 
     return {
       "--card-x": `${x}px`,
@@ -495,10 +414,7 @@ const radiusY = 55;
       "--card-scale": `${scale}`,
       "--card-rotate": `${rotate}deg`,
       "--card-opacity": `${opacity}`,
-      zIndex: Math.round(
-        100 -
-          visibleDistance * 10,
-      ),
+      zIndex: Math.round(100 - visibleDistance * 10),
     };
   };
 
@@ -519,14 +435,7 @@ const radiusY = 55;
    */
 
   return (
-    <section
-      data-project-gallery
-      className={`project-gallery ${
-        isDragging
-          ? "is-dragging"
-          : ""
-      }`}
-    >
+    <section data-project-gallery className={`project-gallery ${isDragging ? "is-dragging" : ""}`}>
       {/* HEADING */}
 
       <div className="project-gallery-heading">
@@ -537,14 +446,11 @@ const radiusY = 55;
         </p>
 
         <h2>
-          Featured{" "}
-          <span>Projects</span>
+          Featured <span>Projects</span>
         </h2>
 
         <p className="project-gallery-subtitle">
-          A selection of projects that
-          reflect my passion for building
-          intelligent, practical and
+          A selection of projects that reflect my passion for building intelligent, practical and
           impactful solutions.
         </p>
       </div>
@@ -562,62 +468,38 @@ const radiusY = 55;
         <div className="project-gallery-floor" />
 
         <div className="project-gallery-cards">
-          {projects.map(
-            (project, index) => {
-              let relative =
-                index - offset;
+          {projects.map((project, index) => {
+            let relative = index - offset;
 
-              while (
-                relative >
-                total / 2
-              ) {
-                relative -= total;
-              }
+            while (relative > total / 2) {
+              relative -= total;
+            }
 
-              while (
-                relative <
-                -total / 2
-              ) {
-                relative += total;
-              }
+            while (relative < -total / 2) {
+              relative += total;
+            }
 
-              const isCenter =
-                Math.abs(relative) <
-                0.5;
+            const isCenter = Math.abs(relative) < 0.5;
 
-              return (
-                <button
-                  key={project.id}
-                  type="button"
-                  className={`project-card ${
-                    isCenter
-                      ? "is-active"
-                      : ""
-                  }`}
-                  style={getCardStyle(
-                    index,
-                  )}
-                  onClick={(event) =>
-                    handleCardClick(
-                      event,
-                      index,
-                    )
-                  }
-                  aria-label={`View ${project.name}`}
-                >
-                  <span className="project-card-image">
-                    <img
-                      src={getProjectImage(
-                        project.image,
-                      )}
-                      alt={`${project.name} project preview`}
-                      draggable={false}
-                    />
-                  </span>
-                </button>
-              );
-            },
-          )}
+            return (
+              <button
+                key={project.id}
+                type="button"
+                className={`project-card ${isCenter ? "is-active" : ""}`}
+                style={getCardStyle(index)}
+                onClick={(event) => handleCardClick(event, index)}
+                aria-label={`View ${project.name}`}
+              >
+                <span className="project-card-image">
+                  <img
+                    src={getProjectImage(project.image)}
+                    alt={`${project.name} project preview`}
+                    draggable={false}
+                  />
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -633,24 +515,12 @@ const radiusY = 55;
           ←
         </button>
 
-        <div
-          className="project-gallery-counter"
-          aria-live="polite"
-        >
-          <strong>
-            {String(
-              activeIndex + 1,
-            ).padStart(2, "0")}
-          </strong>
+        <div className="project-gallery-counter" aria-live="polite">
+          <strong>{String(activeIndex + 1).padStart(2, "0")}</strong>
 
           <span>/</span>
 
-          <span>
-            {String(total).padStart(
-              2,
-              "0",
-            )}
-          </span>
+          <span>{String(total).padStart(2, "0")}</span>
         </div>
 
         <button
@@ -669,56 +539,37 @@ const radiusY = 55;
         <span className="project-gallery-mouse">
           <span />
         </span>
-
         HOLD &amp; DRAG TO EXPLORE
       </p>
 
       {/* DOTS */}
 
       <div className="project-gallery-dots">
-        {projects.map(
-          (project, index) => {
-            const isActive =
-              index === activeIndex;
+        {projects.map((project, index) => {
+          const isActive = index === activeIndex;
 
-            return (
-              <button
-                key={project.id}
-                type="button"
-                className={
-                  isActive
-                    ? "is-active"
-                    : ""
+          return (
+            <button
+              key={project.id}
+              type="button"
+              className={isActive ? "is-active" : ""}
+              onClick={() => {
+                let difference = index - activeIndex;
+
+                if (difference > total / 2) {
+                  difference -= total;
                 }
-                onClick={() => {
-                  let difference =
-                    index -
-                    activeIndex;
 
-                  if (
-                    difference >
-                    total / 2
-                  ) {
-                    difference -=
-                      total;
-                  }
+                if (difference < -total / 2) {
+                  difference += total;
+                }
 
-                  if (
-                    difference <
-                    -total / 2
-                  ) {
-                    difference +=
-                      total;
-                  }
-
-                  targetOffset.current +=
-                    difference;
-                }}
-                aria-label={`Go to ${project.name}`}
-              />
-            );
-          },
-        )}
+                targetOffset.current += difference;
+              }}
+              aria-label={`Go to ${project.name}`}
+            />
+          );
+        })}
       </div>
 
       {/* SELECTED PROJECT INFORMATION */}
@@ -728,81 +579,50 @@ const radiusY = 55;
           {/* IMAGE */}
 
           <div className="selected-project-preview">
-            <img
-              src={getProjectImage(
-                activeProject.image,
-              )}
-              alt={`${activeProject.name} preview`}
-            />
+            <img src={getProjectImage(activeProject.image)} alt={`${activeProject.name} preview`} />
           </div>
 
           {/* MAIN INFORMATION */}
 
           <div className="selected-project-main">
-            <p className="selected-project-label">
-              SELECTED PROJECT
-            </p>
+            <p className="selected-project-label">SELECTED PROJECT</p>
 
-            <h3>
-              {activeProject.name}
-            </h3>
+            <h3>{activeProject.name}</h3>
 
-            <p className="selected-project-category">
-              {activeProject.category}
-            </p>
+            <p className="selected-project-category">{activeProject.category}</p>
 
-            <p className="selected-project-description">
-              {activeProject.description}
-            </p>
+            <p className="selected-project-description">{activeProject.description}</p>
           </div>
 
           {/* TECH / META */}
 
           <div className="selected-project-meta">
-            <p className="selected-project-label">
-              TECH STACK
-            </p>
+            <p className="selected-project-label">TECH STACK</p>
 
             <div className="selected-project-tech">
-              {activeProject.tech.map(
-                (technology) => (
-                  <span
-                    key={technology}
-                  >
-                    {technology}
-                  </span>
-                ),
-              )}
+              {activeProject.tech.map((technology) => (
+                <span key={technology}>{technology}</span>
+              ))}
             </div>
 
             <div className="selected-project-info">
               <div>
-                <span>
-                  YEAR
-                </span>
+                <span>YEAR</span>
 
-                <strong>
-                  {activeProject.year}
-                </strong>
+                <strong>{activeProject.year}</strong>
               </div>
 
               <div>
-                <span>
-                  ROLE
-                </span>
+                <span>ROLE</span>
 
-                <strong>
-                  {activeProject.role}
-                </strong>
+                <strong>{activeProject.role}</strong>
               </div>
             </div>
 
             <div className="selected-project-links">
               {activeProject.projectUrl && (
                 <a
-                  href={
-                    activeProject.projectUrl
-                  }
+                  href={activeProject.projectUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="project-link project-link-primary"
@@ -814,9 +634,7 @@ const radiusY = 55;
 
               {activeProject.githubUrl && (
                 <a
-                  href={
-                    activeProject.githubUrl
-                  }
+                  href={activeProject.githubUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="project-link"

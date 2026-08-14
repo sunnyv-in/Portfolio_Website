@@ -15,11 +15,58 @@ const transporter =
       })
     : null;
 
+// -----------------------------
+// RATE LIMITING
+// -----------------------------
+
+const RATE_LIMIT_WINDOW = 10 * 60 * 1000; // 10 minutes
+const MAX_REQUESTS = 5;
+
+const rateLimit = new Map<string, { count: number; resetAt: number }>();
+
 export const Route = createFileRoute("/api/contact")({
   server: {
     handlers: {
       POST: async ({ request }) => {
         try {
+          // -----------------------------
+          // RATE LIMIT CHECK
+          // -----------------------------
+
+          const forwardedFor = request.headers.get("x-forwarded-for");
+          const cloudflareIP = request.headers.get("CF-Connecting-IP");
+
+          const ip = cloudflareIP ?? forwardedFor?.split(",")[0]?.trim() ?? "unknown";
+
+          const now = Date.now();
+          const existing = rateLimit.get(ip);
+
+          if (existing && now < existing.resetAt) {
+            if (existing.count >= MAX_REQUESTS) {
+              const retryAfter = Math.ceil((existing.resetAt - now) / 1000);
+
+              return Response.json(
+                {
+                  success: false,
+                  message: "Too many messages. Please try again later.",
+                },
+                {
+                  status: 429,
+                  headers: {
+                    "Retry-After": String(retryAfter),
+                  },
+                },
+              );
+            }
+
+            existing.count += 1;
+          } else {
+            rateLimit.set(ip, {
+              count: 1,
+              resetAt: now + RATE_LIMIT_WINDOW,
+            });
+          }
+
           const body = await request.json();
 
           const name = String(body.name ?? "").trim();

@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 
-
 import {
   SiteHeader,
   Hero,
@@ -55,7 +54,6 @@ function Index() {
 
       {/* Background particles */}
       <ParticleBackground />
-
 
       <SiteHeader />
 

@@ -129,12 +129,7 @@
 .skills-category--active {
   padding-left: 32px;
 
-  background:
-    linear-gradient(
-      90deg,
-      rgba(184, 255, 0, 0.09),
-      transparent 90%
-    );
+  background: linear-gradient(90deg, rgba(184, 255, 0, 0.09), transparent 90%);
 }
 
 .skills-category::before {
@@ -254,12 +249,7 @@
 
   inset: 0;
 
-  background:
-    radial-gradient(
-      circle at 50% 50%,
-      rgba(184, 255, 0, 0.08),
-      transparent 48%
-    );
+  background: radial-gradient(circle at 50% 50%, rgba(184, 255, 0, 0.08), transparent 48%);
 
   pointer-events: none;
 }
@@ -276,16 +266,9 @@
 
   height: 1px;
 
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(184, 255, 0, 0.24),
-      transparent
-    );
+  background: linear-gradient(90deg, transparent, rgba(184, 255, 0, 0.24), transparent);
 
-  box-shadow:
-    0 0 25px rgba(184, 255, 0, 0.1);
+  box-shadow: 0 0 25px rgba(184, 255, 0, 0.1);
 
   pointer-events: none;
 }
@@ -310,18 +293,14 @@
   pointer-events: auto;
 
   animation:
-    cubeRelease 700ms cubic-bezier(0.2, 0.8, 0.2, 1)
-      forwards,
+    cubeRelease 700ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
     cubeFloat 4s ease-in-out infinite;
 
-  animation-delay:
-    calc(var(--cube-index) * 80ms),
-    calc(var(--cube-index) * -500ms);
+  animation-delay: calc(var(--cube-index) * 80ms), calc(var(--cube-index) * -500ms);
 
   cursor: pointer;
 
-  transition:
-    filter 250ms ease;
+  transition: filter 250ms ease;
 }
 
 /* =========================================================
@@ -339,13 +318,9 @@
 
   transform-style: preserve-3d;
 
-  transform:
-    translate3d(-50%, -50%, 0)
-    rotateX(58deg)
-    rotateZ(var(--r));
+  transform: translate3d(-50%, -50%, 0) rotateX(58deg) rotateZ(var(--r));
 
-  transition:
-    transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* =========================================================
@@ -363,12 +338,7 @@
 
   border: 1px solid rgba(184, 255, 0, 0.58);
 
-  background:
-    linear-gradient(
-      145deg,
-      rgba(18, 24, 16, 0.96),
-      rgba(3, 7, 4, 0.99)
-    );
+  background: linear-gradient(145deg, rgba(18, 24, 16, 0.96), rgba(3, 7, 4, 0.99));
 
   box-shadow:
     inset 0 0 18px rgba(184, 255, 0, 0.05),
@@ -397,13 +367,7 @@
    * Keep the original logo shape/details,
    * but push it toward the portfolio's neon-green theme.
    */
-  filter:
-    grayscale(1)
-    brightness(1.15)
-    contrast(1.35)
-    sepia(1)
-    saturate(7)
-    hue-rotate(35deg)
+  filter: grayscale(1) brightness(1.15) contrast(1.35) sepia(1) saturate(7) hue-rotate(35deg)
     drop-shadow(0 0 4px rgba(180, 255, 0, 0.55));
 
   opacity: 0.95;
@@ -426,33 +390,23 @@
 }
 
 .skill-cube__face--back {
-  transform:
-    rotateY(180deg)
-    translateZ(38px);
+  transform: rotateY(180deg) translateZ(38px);
 }
 
 .skill-cube__face--right {
-  transform:
-    rotateY(90deg)
-    translateZ(38px);
+  transform: rotateY(90deg) translateZ(38px);
 }
 
 .skill-cube__face--left {
-  transform:
-    rotateY(-90deg)
-    translateZ(38px);
+  transform: rotateY(-90deg) translateZ(38px);
 }
 
 .skill-cube__face--top {
-  transform:
-    rotateX(90deg)
-    translateZ(38px);
+  transform: rotateX(90deg) translateZ(38px);
 }
 
 .skill-cube__face--bottom {
-  transform:
-    rotateX(-90deg)
-    translateZ(38px);
+  transform: rotateX(-90deg) translateZ(38px);
 }
 
 /* =========================================================
@@ -481,9 +435,7 @@
   left: 50%;
   top: calc(50% + 58px);
 
-  transform:
-    translateX(-50%)
-    translateZ(0);
+  transform: translateX(-50%) translateZ(0);
 
   white-space: nowrap;
 
@@ -512,24 +464,16 @@
 
   animation-play-state: paused;
 
-  filter:
-    drop-shadow(
-      0 0 20px rgba(184, 255, 0, 0.4)
-    );
+  filter: drop-shadow(0 0 20px rgba(184, 255, 0, 0.4));
 }
 
 .skill-cube:hover .skill-cube__inner {
-  transform:
-    translate3d(-50%, -50%, 18px)
-    rotateX(52deg)
-    rotateY(20deg)
-    rotateZ(calc(var(--r) + 7deg))
-    scale(1.15);
+  transform: translate3d(-50%, -50%, 18px) rotateX(52deg) rotateY(20deg)
+    rotateZ(calc(var(--r) + 7deg)) scale(1.15);
 }
 
 .skill-cube:hover .skill-cube__face {
-  border-color:
-    rgba(184, 255, 0, 0.95);
+  border-color: rgba(184, 255, 0, 0.95);
 
   box-shadow:
     inset 0 0 22px rgba(157, 216, 8, 0.08),
@@ -541,23 +485,14 @@
 
   opacity: 1;
 
-  filter:
-    grayscale(1)
-    brightness(1.25)
-    contrast(1.45)
-    sepia(1)
-    saturate(9)
-    hue-rotate(35deg)
-    drop-shadow(0 0 6px rgba(180, 255, 0, 0.9))
-    drop-shadow(0 0 16px rgba(180, 255, 0, 0.45));
+  filter: grayscale(1) brightness(1.25) contrast(1.45) sepia(1) saturate(9) hue-rotate(35deg)
+    drop-shadow(0 0 6px rgba(180, 255, 0, 0.9)) drop-shadow(0 0 16px rgba(180, 255, 0, 0.45));
 }
 
 .skill-cube:hover .skill-cube__label {
   color: #b8ff00;
 
-  transform:
-    translateX(-50%)
-    translateY(3px);
+  transform: translateX(-50%) translateY(3px);
 }
 
 /* =========================================================
@@ -685,23 +620,15 @@
   width: 64px;
   height: 64px;
 
-  border:
-    1px solid rgba(184, 255, 0, 0.22);
+  border: 1px solid rgba(184, 255, 0, 0.22);
 
   border-radius: 50%;
 
-  background:
-    radial-gradient(
-      circle,
-      rgba(184, 255, 0, 0.09),
-      transparent 68%
-    );
+  background: radial-gradient(circle, rgba(184, 255, 0, 0.09), transparent 68%);
 
-  transform:
-    translate(-50%, -50%);
+  transform: translate(-50%, -50%);
 
-  box-shadow:
-    0 0 35px rgba(184, 255, 0, 0.08);
+  box-shadow: 0 0 35px rgba(184, 255, 0, 0.08);
 
   pointer-events: none;
 }
@@ -713,8 +640,7 @@
 
   inset: 12px;
 
-  border:
-    1px solid rgba(184, 255, 0, 0.2);
+  border: 1px solid rgba(184, 255, 0, 0.2);
 
   border-radius: 50%;
 }
@@ -749,8 +675,7 @@
   width: 70px;
   height: 1px;
 
-  background:
-    rgba(184, 255, 0, 0.22);
+  background: rgba(184, 255, 0, 0.22);
 }
 
 /* =========================================================
@@ -761,11 +686,7 @@
   0% {
     opacity: 0;
 
-    transform:
-      translate3d(-50%, -50%, -100px)
-      scale(0.3)
-      rotateX(20deg)
-      rotateY(30deg);
+    transform: translate3d(-50%, -50%, -100px) scale(0.3) rotateX(20deg) rotateY(30deg);
   }
 
   70% {
@@ -775,14 +696,7 @@
   100% {
     opacity: 1;
 
-    transform:
-      translate3d(
-        calc(-50% + var(--x)),
-        calc(-50% + var(--y)),
-        0
-      )
-      scale(1)
-      rotateX(0deg)
+    transform: translate3d(calc(-50% + var(--x)), calc(-50% + var(--y)), 0) scale(1) rotateX(0deg)
       rotateY(0deg);
   }
 }
@@ -816,8 +730,7 @@
   .skills-showcase__categories {
     border-right: 0;
 
-    border-bottom:
-      1px solid rgba(184, 255, 0, 0.14);
+    border-bottom: 1px solid rgba(184, 255, 0, 0.14);
   }
 
   .skills-category {
@@ -899,33 +812,23 @@
   }
 
   .skill-cube__face--back {
-    transform:
-      rotateY(180deg)
-      translateZ(32px);
+    transform: rotateY(180deg) translateZ(32px);
   }
 
   .skill-cube__face--right {
-    transform:
-      rotateY(90deg)
-      translateZ(32px);
+    transform: rotateY(90deg) translateZ(32px);
   }
 
   .skill-cube__face--left {
-    transform:
-      rotateY(-90deg)
-      translateZ(32px);
+    transform: rotateY(-90deg) translateZ(32px);
   }
 
   .skill-cube__face--top {
-    transform:
-      rotateX(90deg)
-      translateZ(32px);
+    transform: rotateX(90deg) translateZ(32px);
   }
 
   .skill-cube__face--bottom {
-    transform:
-      rotateX(-90deg)
-      translateZ(32px);
+    transform: rotateX(-90deg) translateZ(32px);
   }
 
   .skill-cube__label {

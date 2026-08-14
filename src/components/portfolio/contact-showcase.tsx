@@ -11,97 +11,90 @@ export function ContactShowcase() {
   const [submitted, setSubmitted] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault();
+    event.preventDefault();
 
-  const form = event.currentTarget;
-  const formData = new FormData(form);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
-  const name = String(formData.get("name") ?? "").trim();
-  const email = String(formData.get("email") ?? "").trim();
-  const message = String(formData.get("message") ?? "").trim();
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
 
-  try {
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        message,
-      }),
-    });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+        }),
+      });
 
-    const data = await response.json();
+      const data = await response.json();
 
-    if (!response.ok || !data.success) {
-      throw new Error(data.message || "Failed to send message.");
+      // Rate limit response
+      if (response.status === 429) {
+        alert("Too many messages. Please wait a few minutes before trying again.");
+        return;
+      }
+
+      // Other API errors
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to send message.");
+      }
+
+      // Success
+      setSubmitted(true);
+      form.reset();
+
+      window.setTimeout(() => {
+        setSubmitted(false);
+      }, 4000);
+    } catch (error) {
+      console.error("Contact form error:", error);
+
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Sorry, your message could not be sent. Please try again.",
+      );
     }
-
-    setSubmitted(true);
-    form.reset();
-
-    window.setTimeout(() => {
-      setSubmitted(false);
-    }, 4000);
-  } catch (error) {
-    console.error("Contact form error:", error);
-
-    alert("Sorry, your message could not be sent. Please try again.");
   }
-}
 
   return (
     <section id="contact" className="contact-showcase">
       <div className="contact-showcase__inner">
-
         {/* LEFT SIDE */}
 
         <div className="contact-showcase__content">
-          <span className="contact-showcase__eyebrow">
-            CONTACT
-          </span>
+          <span className="contact-showcase__eyebrow">CONTACT</span>
 
           <h2 className="contact-showcase__title">
             Let's <span>talk.</span>
           </h2>
 
           <p className="contact-showcase__description">
-            Have an idea, opportunity, collaboration, or just
-            want to talk tech? Let's connect.
+            Have an idea, opportunity, collaboration, or just want to talk tech? Let's connect.
           </p>
 
           <div className="contact-showcase__links">
-
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="contact-social"
-            >
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="contact-social">
               <span>GITHUB</span>
               <span className="contact-social__arrow">↗</span>
             </a>
 
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="contact-social"
-            >
+            <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="contact-social">
               <span>LINKEDIN</span>
               <span className="contact-social__arrow">↗</span>
             </a>
 
-            <a
-              href={`mailto:${EMAIL}`}
-              className="contact-social"
-            >
+            <a href={`mailto:${EMAIL}`} className="contact-social">
               <span>EMAIL</span>
               <span className="contact-social__arrow">↗</span>
             </a>
-
           </div>
         </div>
 
@@ -109,24 +102,17 @@ export function ContactShowcase() {
 
         <div className="contact-showcase__form-wrap">
           <div className="contact-form-card">
-
             {/* CARD HEADER */}
 
             <div className="contact-form-card__top">
               <span>CONTACT ME</span>
 
-              <span className="contact-form-card__index">
-                01
-              </span>
+              <span className="contact-form-card__index">01</span>
             </div>
 
             {/* FORM */}
 
-            <form
-              className="contact-form"
-              onSubmit={handleSubmit}
-            >
-
+            <form className="contact-form" onSubmit={handleSubmit}>
               {/* NAME */}
 
               <label className="contact-field">
@@ -169,33 +155,22 @@ export function ContactShowcase() {
 
               {/* SEND BUTTON */}
 
-              <button
-                type="submit"
-                className="contact-submit"
-              >
-                <span>
-                  {submitted
-                    ? "MESSAGE READY"
-                    : "SEND MESSAGE"}
-                </span>
+              <button type="submit" className="contact-submit">
+                <span>{submitted ? "MESSAGE READY" : "SEND MESSAGE"}</span>
 
-                <span className="contact-submit__arrow">
-                  ↗
-                </span>
+                <span className="contact-submit__arrow">↗</span>
               </button>
 
               {/* SUCCESS MESSAGE */}
 
               {submitted && (
-  <p className="contact-form__success">
-    Thanks — your message has been sent successfully.
-  </p>
-)}
-
+                <p className="contact-form__success">
+                  Thanks — your message has been sent successfully.
+                </p>
+              )}
             </form>
           </div>
         </div>
-
       </div>
     </section>
   );
