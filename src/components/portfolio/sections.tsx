@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+
 import ProjectGallery from "@/components/portfolio/project-gallery";
 import { SkillsShowcase } from "@/components/portfolio/skills-showcase";
 import "./contact-showcase.css";
@@ -300,11 +300,7 @@ export function SiteHeader() {
    * This prevents parent layout/transform/overflow styles
    * from interfering with position: fixed.
    */
-  if (typeof document === "undefined") {
-    return null;
-  }
-
-  return createPortal(header, document.body);
+    return header;
 }
 
 export function Hero() {

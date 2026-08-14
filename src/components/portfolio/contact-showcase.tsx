@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import "./contact-showcase.css";
 
 const EMAIL = "vermasunny012005@gmail.com";
@@ -7,11 +7,26 @@ const EMAIL = "vermasunny012005@gmail.com";
 const GITHUB_URL = "https://github.com/";
 const LINKEDIN_URL = "https://www.linkedin.com/";
 
+const SUCCESS_DISPLAY_TIME = 1800;
+
 export function ContactShowcase() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // Prevent duplicate submissions even before React finishes updating state.
+  const submissionLock = useRef(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    // Hard lock against double-click / repeated submissions.
+    if (submissionLock.current) {
+      return;
+    }
+
+    submissionLock.current = true;
+    setIsSubmitting(true);
+    setSubmitted(false);
 
     const form = event.currentTarget;
     const formData = new FormData(form);
@@ -33,26 +48,28 @@ export function ContactShowcase() {
         }),
       });
 
-      const data = await response.json();
+      let data: { success?: boolean; message?: string } = {};
 
-      // Rate limit response
-      if (response.status === 429) {
-        alert("Too many messages. Please wait a few minutes before trying again.");
-        return;
+      try {
+        data = await response.json();
+      } catch {
+        throw new Error("The server returned an invalid response.");
       }
 
-      // Other API errors
       if (!response.ok || !data.success) {
         throw new Error(data.message || "Failed to send message.");
       }
 
-      // Success
+      // Successfully sent.
       setSubmitted(true);
       form.reset();
 
+      // Keep the success state short and then return to normal.
       window.setTimeout(() => {
         setSubmitted(false);
-      }, 4000);
+        setIsSubmitting(false);
+        submissionLock.current = false;
+      }, SUCCESS_DISPLAY_TIME);
     } catch (error) {
       console.error("Contact form error:", error);
 
@@ -61,6 +78,10 @@ export function ContactShowcase() {
           ? error.message
           : "Sorry, your message could not be sent. Please try again.",
       );
+
+      // Allow another attempt after an actual failure.
+      setIsSubmitting(false);
+      submissionLock.current = false;
     }
   }
 
@@ -124,6 +145,7 @@ export function ContactShowcase() {
                   placeholder="How should I address you?"
                   autoComplete="name"
                   required
+                  disabled={isSubmitting}
                 />
               </label>
 
@@ -138,6 +160,7 @@ export function ContactShowcase() {
                   placeholder="Where can I reach you?"
                   autoComplete="email"
                   required
+                  disabled={isSubmitting}
                 />
               </label>
 
@@ -150,13 +173,21 @@ export function ContactShowcase() {
                   name="message"
                   placeholder="Tell me about your idea, project, opportunity, or anything you'd like to discuss..."
                   required
+                  disabled={isSubmitting}
                 />
               </label>
 
               {/* SEND BUTTON */}
 
-              <button type="submit" className="contact-submit">
-                <span>{submitted ? "MESSAGE READY" : "SEND MESSAGE"}</span>
+              <button
+                type="submit"
+                className="contact-submit"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
+              >
+                <span>
+                  {isSubmitting ? (submitted ? "MESSAGE SENT" : "SENDING...") : "SEND MESSAGE"}
+                </span>
 
                 <span className="contact-submit__arrow">↗</span>
               </button>
@@ -164,7 +195,7 @@ export function ContactShowcase() {
               {/* SUCCESS MESSAGE */}
 
               {submitted && (
-                <p className="contact-form__success">
+                <p className="contact-form__success" role="status" aria-live="polite">
                   Thanks — your message has been sent successfully.
                 </p>
               )}

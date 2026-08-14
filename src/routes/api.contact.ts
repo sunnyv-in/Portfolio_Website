@@ -28,25 +28,19 @@ export const Route = createFileRoute("/api/contact")({
           const forwardedFor = request.headers.get("x-forwarded-for");
           const cloudflareIP = request.headers.get("CF-Connecting-IP");
 
-          const ip =
-            cloudflareIP ??
-            forwardedFor?.split(",")[0]?.trim() ??
-            "unknown";
+          const ip = cloudflareIP ?? forwardedFor?.split(",")[0]?.trim() ?? "unknown";
 
           const now = Date.now();
           const existing = rateLimit.get(ip);
 
           if (existing && now < existing.resetAt) {
             if (existing.count >= MAX_REQUESTS) {
-              const retryAfter = Math.ceil(
-                (existing.resetAt - now) / 1000,
-              );
+              const retryAfter = Math.ceil((existing.resetAt - now) / 1000);
 
               return Response.json(
                 {
                   success: false,
-                  message:
-                    "Too many messages. Please try again later.",
+                  message: "Too many messages. Please try again later.",
                 },
                 {
                   status: 429,
@@ -73,8 +67,7 @@ export const Route = createFileRoute("/api/contact")({
           // This is required for Cloudflare/edge runtimes.
 
           const GMAIL_USER = process.env["GMAIL_USER"];
-          const GMAIL_APP_PASSWORD =
-            process.env["GMAIL_APP_PASSWORD"];
+          const GMAIL_APP_PASSWORD = process.env["GMAIL_APP_PASSWORD"];
 
           // -----------------------------
           // EMAIL CONFIGURATION
@@ -125,15 +118,13 @@ export const Route = createFileRoute("/api/contact")({
           }
 
           // Basic email validation
-          const emailPattern =
-            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
           if (!emailPattern.test(email)) {
             return Response.json(
               {
                 success: false,
-                message:
-                  "Please enter a valid email address.",
+                message: "Please enter a valid email address.",
               },
               { status: 400 },
             );
@@ -184,10 +175,7 @@ export const Route = createFileRoute("/api/contact")({
 
           const safeName = escapeHtml(name);
           const safeEmail = escapeHtml(email);
-          const safeMessage = escapeHtml(message).replace(
-            /\n/g,
-            "<br>",
-          );
+          const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
 
           // -----------------------------
           // PLAIN TEXT FALLBACK
@@ -576,25 +564,19 @@ Sent from Sunny Verma's Portfolio
             html,
           });
 
-          console.log(
-            `Portfolio message sent from ${email}`,
-          );
+          console.log(`Portfolio message sent from ${email}`);
 
           return Response.json({
             success: true,
             message: "Message sent successfully.",
           });
         } catch (error) {
-          console.error(
-            "Contact form error:",
-            error,
-          );
+          console.error("Contact form error:", error);
 
           return Response.json(
             {
               success: false,
-              message:
-                "Unable to send your message right now.",
+              message: "Unable to send your message right now.",
             },
             { status: 500 },
           );
