@@ -1,20 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import nodemailer from "nodemailer";
 
-const GMAIL_USER = process.env["GMAIL_USER"];
-const GMAIL_APP_PASSWORD = process.env["GMAIL_APP_PASSWORD"];
-
-const transporter =
-  GMAIL_USER && GMAIL_APP_PASSWORD
-    ? nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-          user: GMAIL_USER,
-          pass: GMAIL_APP_PASSWORD,
-        },
-      })
-    : null;
-
 // -----------------------------
 // RATE LIMITING
 // -----------------------------
@@ -22,7 +8,13 @@ const transporter =
 const RATE_LIMIT_WINDOW = 10 * 60 * 1000; // 10 minutes
 const MAX_REQUESTS = 5;
 
-const rateLimit = new Map<string, { count: number; resetAt: number }>();
+const rateLimit = new Map<
+  string,
+  {
+    count: number;
+    resetAt: number;
+  }
+>();
 
 export const Route = createFileRoute("/api/contact")({
   server: {
@@ -36,19 +28,25 @@ export const Route = createFileRoute("/api/contact")({
           const forwardedFor = request.headers.get("x-forwarded-for");
           const cloudflareIP = request.headers.get("CF-Connecting-IP");
 
-          const ip = cloudflareIP ?? forwardedFor?.split(",")[0]?.trim() ?? "unknown";
+          const ip =
+            cloudflareIP ??
+            forwardedFor?.split(",")[0]?.trim() ??
+            "unknown";
 
           const now = Date.now();
           const existing = rateLimit.get(ip);
 
           if (existing && now < existing.resetAt) {
             if (existing.count >= MAX_REQUESTS) {
-              const retryAfter = Math.ceil((existing.resetAt - now) / 1000);
+              const retryAfter = Math.ceil(
+                (existing.resetAt - now) / 1000,
+              );
 
               return Response.json(
                 {
                   success: false,
-                  message: "Too many messages. Please try again later.",
+                  message:
+                    "Too many messages. Please try again later.",
                 },
                 {
                   status: 429,
@@ -66,6 +64,45 @@ export const Route = createFileRoute("/api/contact")({
               resetAt: now + RATE_LIMIT_WINDOW,
             });
           }
+
+          // -----------------------------
+          // READ ENVIRONMENT VARIABLES
+          // -----------------------------
+          // IMPORTANT:
+          // Read these inside the request handler.
+          // This is required for Cloudflare/edge runtimes.
+
+          const GMAIL_USER = process.env["GMAIL_USER"];
+          const GMAIL_APP_PASSWORD =
+            process.env["GMAIL_APP_PASSWORD"];
+
+          // -----------------------------
+          // EMAIL CONFIGURATION
+          // -----------------------------
+
+          if (!GMAIL_USER || !GMAIL_APP_PASSWORD) {
+            console.error("Email server is not configured.");
+
+            return Response.json(
+              {
+                success: false,
+                message: "Email service is not configured.",
+              },
+              { status: 500 },
+            );
+          }
+
+          const transporter = nodemailer.createTransport({
+            service: "gmail",
+            auth: {
+              user: GMAIL_USER,
+              pass: GMAIL_APP_PASSWORD,
+            },
+          });
+
+          // -----------------------------
+          // READ REQUEST
+          // -----------------------------
 
           const body = await request.json();
 
@@ -87,18 +124,22 @@ export const Route = createFileRoute("/api/contact")({
             );
           }
 
-          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          // Basic email validation
+          const emailPattern =
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
           if (!emailPattern.test(email)) {
             return Response.json(
               {
                 success: false,
-                message: "Please enter a valid email address.",
+                message:
+                  "Please enter a valid email address.",
               },
               { status: 400 },
             );
           }
 
+          // Prevent excessively large submissions
           if (name.length > 100) {
             return Response.json(
               {
@@ -130,22 +171,9 @@ export const Route = createFileRoute("/api/contact")({
           }
 
           // -----------------------------
-          // EMAIL CONFIGURATION CHECK
+          // HTML ESCAPING
           // -----------------------------
 
-          if (!transporter || !GMAIL_USER) {
-            console.error("Email server is not configured.");
-
-            return Response.json(
-              {
-                success: false,
-                message: "Email service is not configured.",
-              },
-              { status: 500 },
-            );
-          }
-
-          // Escape user content before putting it into HTML.
           const escapeHtml = (value: string) =>
             value
               .replace(/&/g, "&amp;")
@@ -156,7 +184,10 @@ export const Route = createFileRoute("/api/contact")({
 
           const safeName = escapeHtml(name);
           const safeEmail = escapeHtml(email);
-          const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
+          const safeMessage = escapeHtml(message).replace(
+            /\n/g,
+            "<br>",
+          );
 
           // -----------------------------
           // PLAIN TEXT FALLBACK
@@ -200,7 +231,6 @@ Sent from Sunny Verma's Portfolio
     color:#e8ebe5;
   "
 >
-
   <table
     width="100%"
     cellpadding="0"
@@ -244,7 +274,12 @@ Sent from Sunny Verma's Portfolio
               "
             >
 
-              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <table
+                width="100%"
+                cellpadding="0"
+                cellspacing="0"
+                border="0"
+              >
                 <tr>
 
                   <td
@@ -276,7 +311,6 @@ Sent from Sunny Verma's Portfolio
             </td>
           </tr>
 
-
           <!-- GREEN ACCENT -->
 
           <tr>
@@ -291,7 +325,6 @@ Sent from Sunny Verma's Portfolio
               &nbsp;
             </td>
           </tr>
-
 
           <!-- CONTENT -->
 
@@ -312,7 +345,6 @@ Sent from Sunny Verma's Portfolio
                 NEW CONTACT MESSAGE
               </div>
 
-
               <!-- TITLE -->
 
               <div
@@ -327,7 +359,6 @@ Sent from Sunny Verma's Portfolio
                 Someone reached out.
               </div>
 
-
               <div
                 style="
                   font-size:14px;
@@ -336,9 +367,9 @@ Sent from Sunny Verma's Portfolio
                   margin-bottom:30px;
                 "
               >
-                A new message was submitted through your portfolio contact form.
+                A new message was submitted through your
+                portfolio contact form.
               </div>
-
 
               <!-- SENDER CARD -->
 
@@ -354,7 +385,6 @@ Sent from Sunny Verma's Portfolio
                   border-radius:10px;
                 "
               >
-
                 <tr>
                   <td style="padding:22px;">
 
@@ -382,7 +412,6 @@ Sent from Sunny Verma's Portfolio
                     >
                       ${safeName}
                     </div>
-
 
                     <!-- EMAIL -->
 
@@ -412,9 +441,7 @@ Sent from Sunny Verma's Portfolio
 
                   </td>
                 </tr>
-
               </table>
-
 
               <!-- MESSAGE -->
 
@@ -457,7 +484,6 @@ Sent from Sunny Verma's Portfolio
                 </tr>
               </table>
 
-
               <!-- REPLY BUTTON -->
 
               <table
@@ -493,7 +519,6 @@ Sent from Sunny Verma's Portfolio
 
             </td>
           </tr>
-
 
           <!-- FOOTER -->
 
@@ -534,7 +559,6 @@ Sent from Sunny Verma's Portfolio
       </td>
     </tr>
   </table>
-
 </body>
 </html>
           `.trim();
@@ -552,19 +576,25 @@ Sent from Sunny Verma's Portfolio
             html,
           });
 
-          console.log(`Portfolio message sent from ${email}`);
+          console.log(
+            `Portfolio message sent from ${email}`,
+          );
 
           return Response.json({
             success: true,
             message: "Message sent successfully.",
           });
         } catch (error) {
-          console.error("Contact form error:", error);
+          console.error(
+            "Contact form error:",
+            error,
+          );
 
           return Response.json(
             {
               success: false,
-              message: "Unable to send your message right now.",
+              message:
+                "Unable to send your message right now.",
             },
             { status: 500 },
           );
