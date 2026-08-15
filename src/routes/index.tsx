@@ -62,7 +62,6 @@ function Index() {
         <main>
           <Hero />
           <Stats />
-          <Method />
           <Work />
           <Marquee />
           <Skills />
