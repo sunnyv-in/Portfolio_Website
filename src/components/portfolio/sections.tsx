@@ -896,35 +896,44 @@ export function Skills() {
 
 gsap.registerPlugin(ScrollTrigger);
 
+const RECOGNITION_DESKTOP_QUERY = "(min-width: 641px)";
+const RECOGNITION_MOBILE_QUERY = "(max-width: 640px)";
+
 export function Recognition() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
+  const cardStageRef = useRef<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
-    const stage = stageRef.current;
+    const cardStage = cardStageRef.current;
 
-    if (!section || !stage) return;
+    if (!section || !cardStage) return;
 
-    const ctx = gsap.context(() => {
-      const rows = gsap.utils.toArray<HTMLElement>(
-        ".recognition-row"
-      );
+    const rows = gsap.utils.toArray<HTMLElement>(
+      ".recognition-row",
+      cardStage
+    );
 
-      if (!rows.length) return;
+    if (!rows.length) return;
 
+    const mm = gsap.matchMedia();
+
+    /* ======================================================
+       DESKTOP / TABLET
+       Pinned stacked-card animation.
+    ====================================================== */
+
+    mm.add(RECOGNITION_DESKTOP_QUERY, () => {
       /*
-       * ----------------------------------------------------
-       * INITIAL STATE
-       * ----------------------------------------------------
-       *
-       * First row is visible immediately.
-       *
-       * Other rows are hidden below the stage and emerge
-       * from darkness as the user scrolls.
+       * Keep the first row visible immediately.
+       * Other rows start hidden.
        */
 
       rows.forEach((row, index) => {
+        const details = row.querySelectorAll<HTMLElement>(
+          ".recognition-card-content, .recognition-year"
+        );
+
         if (index === 0) {
           gsap.set(row, {
             y: 0,
@@ -932,204 +941,226 @@ export function Recognition() {
             scale: 1,
             filter: "blur(0px)",
           });
+
+          gsap.set(details, {
+            opacity: 1,
+          });
         } else {
           gsap.set(row, {
-            y: 110,
+            y: 70,
             opacity: 0,
             scale: 0.97,
             filter: "blur(14px)",
           });
+
+          gsap.set(details, {
+            opacity: 1,
+          });
         }
       });
 
-      /*
-       * ----------------------------------------------------
-       * HEADING
-       * ----------------------------------------------------
-       *
-       * Heading stays inside the pinned stage.
-       *
-       * Therefore it does NOT get left behind while the
-       * cards are stacking.
-       */
-
-      const heading =
-        stage.querySelector<HTMLElement>(
-          ".recognition-heading"
-        );
-
-      if (heading) {
-        gsap.set(heading, {
-          y: 0,
-          opacity: 1,
-        });
-      }
-
-      /*
-       * ----------------------------------------------------
-       * MASTER TIMELINE
-       * ----------------------------------------------------
-       */
+      const revealDistance =
+        Math.max(rows.length - 1, 1) *
+        window.innerHeight *
+        1.05;
 
       const tl = gsap.timeline({
         defaults: {
-          ease: "power3.out",
+          ease: "power2.out",
         },
+
         scrollTrigger: {
           trigger: section,
-
-          /*
-           * Start when achievements reaches the top.
-           */
           start: "top top",
+          end: () => `+=${revealDistance}`,
 
           /*
-           * Long scroll distance.
-           *
-           * This prevents several mouse-wheel ticks from
-           * instantly jumping through the entire animation.
+           * Keep the existing flow:
+           * the whole achievements section is pinned.
            */
-          end: "+=700vh",
-
-          /*
-           * Keep the whole achievements stage fixed while
-           * the rows emerge.
-           */
-          pin: stage,
-
+          pin: true,
           pinSpacing: true,
 
-          /*
-           * Smoothly connect animation progress to scroll.
-           */
-          scrub: 1,
-
+          scrub: 0.35,
           anticipatePin: 1,
-
           invalidateOnRefresh: true,
         },
       });
 
-      /*
-       * ----------------------------------------------------
-       * ROW 1
-       * ----------------------------------------------------
-       *
-       * Keep the first three cards visible.
-       */
+      rows.forEach((row, index) => {
+        if (index === 0) return;
 
-      if (rows[0]) {
+        const position =
+          index === 1
+            ? 0
+            : "+=0.05";
+
+        /*
+         * Only the currently active row should show its
+         * certificate text.
+         *
+         * When the next row enters, the previous row keeps
+         * its number visible but its title/provider/covered
+         * text and year disappear.
+         */
+        const previousRow = rows[index - 1];
+
+        if (!previousRow) return;
+
+        const previousDetails =
+          previousRow.querySelectorAll<HTMLElement>(
+            ".recognition-card-content, .recognition-year"
+          );
+
+        const currentDetails =
+          row.querySelectorAll<HTMLElement>(
+            ".recognition-card-content, .recognition-year"
+          );
+
+        /*
+         * Hide previous row's text while the next row enters.
+         */
         tl.to(
-          rows[0],
+          previousDetails,
           {
-            y: 0,
+            opacity: 0,
+            duration: 0.35,
+            ease: "power2.out",
+          },
+          position
+        );
+
+        /*
+         * Reveal the next row.
+         *
+         * Larger offset leaves a clean strip where only the
+         * milestone number of the previous row remains visible.
+         */
+        tl.to(
+          row,
+          {
+            y: index * 54,
             opacity: 1,
             scale: 1,
             filter: "blur(0px)",
             duration: 1,
+            ease: "power2.out",
           },
-          0
+          position
         );
-      }
 
-      /*
-       * ----------------------------------------------------
-       * ROW 2
-       * ----------------------------------------------------
-       *
-       * Cards 04 / 05 / 06 emerge from darkness.
-       *
-       * They stop slightly below row 1 so that the top
-       * portion of the previous cards remains visible.
-       */
-
-      if (rows[1]) {
+        /*
+         * Make sure the newly active row's text is visible.
+         */
         tl.to(
-          rows[1],
+          currentDetails,
           {
-            y: 34,
             opacity: 1,
-            scale: 1,
-            filter: "blur(0px)",
-            duration: 1.4,
-            ease: "power3.out",
+            duration: 0.25,
+            ease: "power2.out",
           },
-          1.5
+          position
         );
-      }
+      });
 
-      /*
-       * ----------------------------------------------------
-       * ROW 3
-       * ----------------------------------------------------
-       *
-       * Card 07 emerges from darkness.
-       */
+      return () => {
+        rows.forEach((row) => {
+          gsap.set(row, {
+            clearProps: "all",
+          });
 
-      if (rows[2]) {
-        tl.to(
-          rows[2],
+          const details = row.querySelectorAll<HTMLElement>(
+            ".recognition-card-content, .recognition-year"
+          );
+
+          gsap.set(details, {
+            clearProps: "all",
+          });
+        });
+      };
+    });
+
+    /* ======================================================
+       MOBILE
+       Normal document flow — no pinning.
+    ====================================================== */
+
+    mm.add(RECOGNITION_MOBILE_QUERY, () => {
+      rows.forEach((row) => {
+        gsap.fromTo(
+          row,
           {
-            y: 68,
+            opacity: 0,
+            y: 24,
+          },
+          {
             opacity: 1,
-            scale: 1,
-            filter: "blur(0px)",
-            duration: 1.4,
-            ease: "power3.out",
-          },
-          3.2
+            y: 0,
+            duration: 0.6,
+            ease: "power2.out",
+
+            scrollTrigger: {
+              trigger: row,
+              start: "top 90%",
+              toggleActions: "play none none reverse",
+            },
+          }
         );
-      }
+      });
 
-      /*
-       * ----------------------------------------------------
-       * HEADING MOVEMENT
-       * ----------------------------------------------------
-       *
-       * Keep the heading essentially locked while the
-       * cards stack.
-       *
-       * Only a tiny movement gives it some life.
-       */
+      return () => {
+        rows.forEach((row) => {
+          gsap.set(row, {
+            clearProps: "all",
+          });
+        });
+      };
+    });
 
-      if (heading) {
-        tl.to(
-          heading,
-          {
-            y: -6,
-            duration: 5,
-            ease: "none",
-          },
-          0
-        );
-      }
+    /*
+     * Recalculate after fonts/layout settle.
+     */
+    const refresh = () => {
+      ScrollTrigger.refresh();
+    };
 
-      /*
-       * ----------------------------------------------------
-       * REFRESH
-       * ----------------------------------------------------
-       *
-       * Important when jumping to #achievements from the
-       * navigation.
-       */
+    let fontsCancelled = false;
 
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!fontsCancelled) {
+          refresh();
+        }
+      });
+    }
+
+    window.addEventListener("load", refresh);
+
+    /*
+     * Preserve the direct #achievements navigation fix.
+     */
+    if (window.location.hash === "#achievements") {
       requestAnimationFrame(() => {
         ScrollTrigger.refresh();
+        section.scrollIntoView({
+          block: "start",
+        });
       });
-    }, section);
+    } else {
+      requestAnimationFrame(refresh);
+    }
 
     return () => {
-      ctx.revert();
+      fontsCancelled = true;
+      window.removeEventListener("load", refresh);
+      mm.revert();
     };
   }, []);
 
   /*
-   * ------------------------------------------------------
-   * GROUP CERTIFICATIONS INTO ROWS OF THREE
-   * ------------------------------------------------------
+   * Split certifications into groups of three.
    */
-
-  const rows = [];
+  const rows: typeof certifications[] = [];
 
   for (
     let i = 0;
@@ -1141,26 +1172,17 @@ export function Recognition() {
     );
   }
 
-  /*
-   * ------------------------------------------------------
-   * RENDER
-   * ------------------------------------------------------
-   */
-
   return (
     <section
       ref={sectionRef}
       id="achievements"
       className="recognition-section"
     >
-      <div
-        ref={stageRef}
-        className="recognition-stage"
-      >
+      <div className="recognition-stage">
 
-        {/* ===============================================
+        {/* ==================================================
             HEADING
-        =============================================== */}
+        ================================================== */}
 
         <div className="recognition-heading wrap">
           <p className="eyebrow">
@@ -1172,25 +1194,28 @@ export function Recognition() {
           </h2>
         </div>
 
-        {/* ===============================================
-            CARD STAGE
-        =============================================== */}
+        {/* ==================================================
+            CARD STACKING AREA
+        ================================================== */}
 
-        <div className="recognition-card-stage">
-
+        <div
+          ref={cardStageRef}
+          className="recognition-card-stage"
+        >
           {rows.map((row, rowIndex) => (
             <div
-              key={`row-${rowIndex}`}
-              className="recognition-row"
+              key={`recognition-row-${rowIndex}`}
+              className={
+                rowIndex === 0
+                  ? "recognition-row recognition-row--first"
+                  : "recognition-row"
+              }
               style={{
                 zIndex: 20 + rowIndex,
               }}
             >
-
               <div className="recognition-grid">
-
                 {row.map((cert, cardIndex) => {
-
                   const number =
                     rowIndex * 3 +
                     cardIndex +
@@ -1201,17 +1226,12 @@ export function Recognition() {
                       key={`${cert.event}-${number}`}
                       className="recognition-card"
                     >
-
-                      {/* TOP CORNER */}
-
                       <span
                         className="
                           recognition-corner
                           recognition-corner-top
                         "
                       />
-
-                      {/* BOTTOM CORNER */}
 
                       <span
                         className="
@@ -1220,30 +1240,24 @@ export function Recognition() {
                         "
                       />
 
-                      {/* CARD GLOW */}
-
                       <span className="recognition-glow" />
 
                       <div className="recognition-card-inner">
 
-                        {/* CARD HEADER */}
-
                         <div className="recognition-card-top">
-
                           <span className="recognition-number">
-                            {String(number).padStart(2, "0")}
+                            {String(number).padStart(
+                              2,
+                              "0"
+                            )}
                           </span>
 
                           <span className="recognition-year">
                             {cert.date}
                           </span>
-
                         </div>
 
-                        {/* CARD CONTENT */}
-
                         <div className="recognition-card-content">
-
                           <h3>
                             {cert.event}
                           </h3>
@@ -1258,22 +1272,16 @@ export function Recognition() {
                             </span>{" "}
                             {cert.built}
                           </p>
-
                         </div>
 
                       </div>
-
                     </article>
                   );
                 })}
-
               </div>
-
             </div>
           ))}
-
         </div>
-
       </div>
     </section>
   );
