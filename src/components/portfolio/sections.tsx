@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useLayoutEffect,} from "react";
 import { createPortal } from "react-dom";
-
+import "./recognition.css";
 import ProjectGallery from "@/components/portfolio/project-gallery";
 import { SkillsShowcase } from "@/components/portfolio/skills-showcase";
 import "./contact-showcase.css";
 import { ContactShowcase } from "./contact-showcase";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import {
   profile,
@@ -100,35 +102,29 @@ export function SiteHeader() {
       <div
         className="
           mx-auto
-          mt-3
           flex
-          h-[64px]
-          w-[calc(100%-24px)]
+          h-[76px]
+          w-full
           items-center
           justify-between
-          rounded-full
-          border
-          border-white/[0.10]
-          bg-black/[0.60]
-          px-4
-          backdrop-blur-xl
+          px-8
 
-          md:mt-4
-          md:h-[68px]
-          md:w-[calc(100%-40px)]
-          md:px-5
+          md:px-12
 
-          lg:w-[calc(100%-56px)]
+          lg:px-14
         "
       >
-        {/* LOGO */}
+
+        {/* =========================
+            LEFT — LOGO
+        ========================== */}
 
         <a
           href="#top"
           aria-label="Sunny Verma home"
           className="
             shrink-0
-            text-[25px]
+            text-[28px]
             font-normal
             leading-none
             tracking-[-0.04em]
@@ -136,16 +132,19 @@ export function SiteHeader() {
             transition-opacity
             duration-300
             hover:opacity-70
-            md:text-[27px]
           "
           style={{
-            fontFamily: '"Instrument Serif", Georgia, serif',
+            fontFamily:
+              '"Instrument Serif", Georgia, serif',
           }}
         >
           SV<span className="text-signal">.</span>
         </a>
 
-        {/* NAVIGATION */}
+
+        {/* =========================
+            CENTER — NAV PILL
+        ========================== */}
 
         <nav
           aria-label="Site navigation"
@@ -156,6 +155,7 @@ export function SiteHeader() {
             hidden
             -translate-x-1/2
             -translate-y-1/2
+
             md:block
           "
         >
@@ -163,26 +163,25 @@ export function SiteHeader() {
             className="
               rounded-full
               border
-              border-white/[0.08]
-              bg-black/[0.35]
-              px-1
-              py-1
+              border-white/[0.10]
+              bg-black/[0.45]
+              p-1
               backdrop-blur-xl
             "
           >
-            <ul className="flex items-center gap-0">
+            <ul className="flex items-center">
+
               {nav.map((item, index) => (
                 <li key={item.href}>
+
                   <a
                     href={item.href}
                     className={`
-                      flex
-                      items-center
-                      justify-center
+                      block
                       rounded-full
-                      px-4
+                      px-5
                       py-2.5
-                      text-[10px]
+                      text-[11px]
                       font-semibold
                       uppercase
                       tracking-[0.14em]
@@ -201,22 +200,24 @@ export function SiteHeader() {
                             hover:text-foreground
                           `
                       }
-
-                      md:px-5
                     `}
                   >
                     {item.label}
                   </a>
+
                 </li>
               ))}
+
             </ul>
           </div>
         </nav>
 
-        {/* RIGHT SIDE */}
 
-        <div className="flex items-center gap-2.5">
-          {/* RESUME */}
+        {/* =========================
+            RIGHT — RESUME + STATUS
+        ========================== */}
+
+        <div className="flex items-center gap-5">
 
           <a
             href="/resume/Sunny-Verma-Resume.pdf"
@@ -228,7 +229,7 @@ export function SiteHeader() {
               rounded-full
               border
               border-white/[0.12]
-              px-4
+              px-5
               py-2.5
               text-[10px]
               font-semibold
@@ -240,6 +241,7 @@ export function SiteHeader() {
               hover:border-signal
               hover:bg-signal
               hover:text-signal-foreground
+
               sm:inline-flex
             "
           >
@@ -247,15 +249,13 @@ export function SiteHeader() {
             <span aria-hidden>↓</span>
           </a>
 
-          {/* AVAILABLE */}
-
           <a
             href="#contact"
             className="
               flex
               items-center
               gap-2
-              text-[10px]
+              text-[11px]
               font-bold
               uppercase
               tracking-[0.12em]
@@ -265,37 +265,23 @@ export function SiteHeader() {
               hover:opacity-70
             "
           >
-            <span className="relative flex h-2.5 w-2.5 items-center justify-center">
-              <span
-                className="
-                  absolute
-                  h-2.5
-                  w-2.5
-                  rounded-full
-                  bg-signal
-                  opacity-30
-                  blur-[4px]
-                  animate-pulse
-                "
-              />
-
-              <span
-                className="
-                  relative
-                  h-1.5
-                  w-1.5
-                  rounded-full
-                  bg-signal
-                  shadow-[0_0_12px_var(--signal)]
-                "
-              />
-            </span>
+            <span
+              className="
+                h-2
+                w-2
+                rounded-full
+                bg-signal
+                shadow-[0_0_12px_var(--signal)]
+              "
+            />
 
             <span className="hidden sm:inline">
               Available
             </span>
           </a>
+
         </div>
+
       </div>
     </header>
   );
@@ -318,15 +304,15 @@ export function Hero() {
       className="
         relative
         flex
-        min-h-[650px]
+        min-h-[640px]
         flex-col
         justify-center
         overflow-hidden
-        pt-[82px]
+        pt-24
         pb-8
 
-        md:min-h-[720px]
-        md:pt-[88px]
+        md:min-h-[700px]
+        md:pt-28
       "
     >
       <div className="wrap relative z-10">
@@ -340,31 +326,26 @@ export function Hero() {
         {/* NAME */}
 
         <h1
-          className="
-            rise
-            mt-2
-            whitespace-nowrap
-            font-serif
-            text-[12vw]
-            font-normal
-            uppercase
-            leading-[0.88]
-            tracking-[-0.065em]
+  className="
+    rise
+    mt-3
+    whitespace-nowrap
+    font-serif
+    text-[11vw]
+    font-normal
+    uppercase
+    leading-[0.88]
+    tracking-[-0.065em]
 
-            sm:text-[11vw]
-
-            md:mt-1
-            md:text-[8.5vw]
-
-            lg:text-[8vw]
-          "
-          style={{
-            fontFamily:
-              '"Instrument Serif", Georgia, serif',
-          }}
-        >
-          {profile.name}
-        </h1>
+    md:text-[8vw]
+    lg:text-[7.6vw]
+  "
+  style={{
+    fontFamily: '"Instrument Serif", Georgia, serif',
+  }}
+>
+  {profile.name}
+</h1>
 
         {/* DIVIDER */}
 
@@ -913,131 +894,387 @@ export function Skills() {
    RECOGNITION / ACHIEVEMENTS
 ========================================================= */
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function Recognition() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+
+    if (!section || !stage) return;
+
+    const ctx = gsap.context(() => {
+      const rows = gsap.utils.toArray<HTMLElement>(
+        ".recognition-row"
+      );
+
+      if (!rows.length) return;
+
+      /*
+       * ----------------------------------------------------
+       * INITIAL STATE
+       * ----------------------------------------------------
+       *
+       * First row is visible immediately.
+       *
+       * Other rows are hidden below the stage and emerge
+       * from darkness as the user scrolls.
+       */
+
+      rows.forEach((row, index) => {
+        if (index === 0) {
+          gsap.set(row, {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            filter: "blur(0px)",
+          });
+        } else {
+          gsap.set(row, {
+            y: 110,
+            opacity: 0,
+            scale: 0.97,
+            filter: "blur(14px)",
+          });
+        }
+      });
+
+      /*
+       * ----------------------------------------------------
+       * HEADING
+       * ----------------------------------------------------
+       *
+       * Heading stays inside the pinned stage.
+       *
+       * Therefore it does NOT get left behind while the
+       * cards are stacking.
+       */
+
+      const heading =
+        stage.querySelector<HTMLElement>(
+          ".recognition-heading"
+        );
+
+      if (heading) {
+        gsap.set(heading, {
+          y: 0,
+          opacity: 1,
+        });
+      }
+
+      /*
+       * ----------------------------------------------------
+       * MASTER TIMELINE
+       * ----------------------------------------------------
+       */
+
+      const tl = gsap.timeline({
+        defaults: {
+          ease: "power3.out",
+        },
+        scrollTrigger: {
+          trigger: section,
+
+          /*
+           * Start when achievements reaches the top.
+           */
+          start: "top top",
+
+          /*
+           * Long scroll distance.
+           *
+           * This prevents several mouse-wheel ticks from
+           * instantly jumping through the entire animation.
+           */
+          end: "+=700vh",
+
+          /*
+           * Keep the whole achievements stage fixed while
+           * the rows emerge.
+           */
+          pin: stage,
+
+          pinSpacing: true,
+
+          /*
+           * Smoothly connect animation progress to scroll.
+           */
+          scrub: 1,
+
+          anticipatePin: 1,
+
+          invalidateOnRefresh: true,
+        },
+      });
+
+      /*
+       * ----------------------------------------------------
+       * ROW 1
+       * ----------------------------------------------------
+       *
+       * Keep the first three cards visible.
+       */
+
+      if (rows[0]) {
+        tl.to(
+          rows[0],
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 1,
+          },
+          0
+        );
+      }
+
+      /*
+       * ----------------------------------------------------
+       * ROW 2
+       * ----------------------------------------------------
+       *
+       * Cards 04 / 05 / 06 emerge from darkness.
+       *
+       * They stop slightly below row 1 so that the top
+       * portion of the previous cards remains visible.
+       */
+
+      if (rows[1]) {
+        tl.to(
+          rows[1],
+          {
+            y: 34,
+            opacity: 1,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 1.4,
+            ease: "power3.out",
+          },
+          1.5
+        );
+      }
+
+      /*
+       * ----------------------------------------------------
+       * ROW 3
+       * ----------------------------------------------------
+       *
+       * Card 07 emerges from darkness.
+       */
+
+      if (rows[2]) {
+        tl.to(
+          rows[2],
+          {
+            y: 68,
+            opacity: 1,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 1.4,
+            ease: "power3.out",
+          },
+          3.2
+        );
+      }
+
+      /*
+       * ----------------------------------------------------
+       * HEADING MOVEMENT
+       * ----------------------------------------------------
+       *
+       * Keep the heading essentially locked while the
+       * cards stack.
+       *
+       * Only a tiny movement gives it some life.
+       */
+
+      if (heading) {
+        tl.to(
+          heading,
+          {
+            y: -6,
+            duration: 5,
+            ease: "none",
+          },
+          0
+        );
+      }
+
+      /*
+       * ----------------------------------------------------
+       * REFRESH
+       * ----------------------------------------------------
+       *
+       * Important when jumping to #achievements from the
+       * navigation.
+       */
+
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    }, section);
+
+    return () => {
+      ctx.revert();
+    };
+  }, []);
+
+  /*
+   * ------------------------------------------------------
+   * GROUP CERTIFICATIONS INTO ROWS OF THREE
+   * ------------------------------------------------------
+   */
+
+  const rows = [];
+
+  for (
+    let i = 0;
+    i < certifications.length;
+    i += 3
+  ) {
+    rows.push(
+      certifications.slice(i, i + 3)
+    );
+  }
+
+  /*
+   * ------------------------------------------------------
+   * RENDER
+   * ------------------------------------------------------
+   */
+
   return (
     <section
+      ref={sectionRef}
       id="achievements"
-      className="wrap py-24"
+      className="recognition-section"
     >
-      <p className="eyebrow">
-        Achievements & Certifications
-      </p>
-
-      <h2
-        className="
-          mt-4
-          max-w-3xl
-          text-3xl
-          font-medium
-          tracking-tight
-
-          md:text-5xl
-        "
+      <div
+        ref={stageRef}
+        className="recognition-stage"
       >
-        Milestones that matter.
-      </h2>
 
-      {certifications.length > 0 ? (
-        <ul
-          className="
-            mt-12
-            grid
-            gap-4
+        {/* ===============================================
+            HEADING
+        =============================================== */}
 
-            md:grid-cols-2
-            lg:grid-cols-3
-          "
-        >
-          {certifications.map((certificate) => (
-            <li
-              key={certificate.event}
-              className="
-                rounded-[24px]
-                border
-                border-white/[0.10]
-                bg-white/[0.025]
-                p-7
-                backdrop-blur-md
-                transition-all
-                duration-300
-                hover:border-signal/40
-                hover:bg-white/[0.04]
-              "
+        <div className="recognition-heading wrap">
+          <p className="eyebrow">
+            ACHIEVEMENTS & CERTIFICATIONS
+          </p>
+
+          <h2>
+            Milestones that matter.
+          </h2>
+        </div>
+
+        {/* ===============================================
+            CARD STAGE
+        =============================================== */}
+
+        <div className="recognition-card-stage">
+
+          {rows.map((row, rowIndex) => (
+            <div
+              key={`row-${rowIndex}`}
+              className="recognition-row"
+              style={{
+                zIndex: 20 + rowIndex,
+              }}
             >
-              <div
-                className="
-                  flex
-                  items-baseline
-                  justify-between
-                "
-              >
-                <span
-                  className="
-                    text-3xl
-                    font-semibold
-                    text-signal
-                  "
-                >
-                  {certificate.place}
-                </span>
 
-                <span
-                  className="
-                    text-xs
-                    uppercase
-                    tracking-[0.18em]
-                    text-muted-foreground
-                  "
-                >
-                  {certificate.date}
-                </span>
+              <div className="recognition-grid">
+
+                {row.map((cert, cardIndex) => {
+
+                  const number =
+                    rowIndex * 3 +
+                    cardIndex +
+                    1;
+
+                  return (
+                    <article
+                      key={`${cert.event}-${number}`}
+                      className="recognition-card"
+                    >
+
+                      {/* TOP CORNER */}
+
+                      <span
+                        className="
+                          recognition-corner
+                          recognition-corner-top
+                        "
+                      />
+
+                      {/* BOTTOM CORNER */}
+
+                      <span
+                        className="
+                          recognition-corner
+                          recognition-corner-bottom
+                        "
+                      />
+
+                      {/* CARD GLOW */}
+
+                      <span className="recognition-glow" />
+
+                      <div className="recognition-card-inner">
+
+                        {/* CARD HEADER */}
+
+                        <div className="recognition-card-top">
+
+                          <span className="recognition-number">
+                            {String(number).padStart(2, "0")}
+                          </span>
+
+                          <span className="recognition-year">
+                            {cert.date}
+                          </span>
+
+                        </div>
+
+                        {/* CARD CONTENT */}
+
+                        <div className="recognition-card-content">
+
+                          <h3>
+                            {cert.event}
+                          </h3>
+
+                          <p className="recognition-provider">
+                            {cert.where}
+                          </p>
+
+                          <p className="recognition-covered">
+                            <span>
+                              Covered:
+                            </span>{" "}
+                            {cert.built}
+                          </p>
+
+                        </div>
+
+                      </div>
+
+                    </article>
+                  );
+                })}
+
               </div>
 
-              <h3
-                className="
-                  mt-5
-                  text-lg
-                  font-medium
-                "
-              >
-                {certificate.event}
-              </h3>
-
-              <p
-                className="
-                  mt-1
-                  text-sm
-                  text-muted-foreground
-                "
-              >
-                {certificate.where}
-              </p>
-
-              <p className="mt-4 text-sm">
-                <span className="text-muted-foreground">
-                  Covered:{" "}
-                </span>
-
-                {certificate.built}
-              </p>
-            </li>
+            </div>
           ))}
-        </ul>
-      ) : (
-        <div
-          className="
-            mt-12
-            rounded-[24px]
-            border
-            border-white/[0.10]
-            p-8
-            text-sm
-            text-muted-foreground
-          "
-        >
-          Certifications will be added here.
+
         </div>
-      )}
+
+      </div>
     </section>
   );
 }
@@ -1185,6 +1422,7 @@ export function About() {
     </section>
   );
 }
+
 
 /* =========================================================
    CONTACT

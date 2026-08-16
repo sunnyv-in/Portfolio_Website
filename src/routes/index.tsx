@@ -61,7 +61,6 @@ function Index() {
       <div className={introRevealed ? "portfolio-page portfolio-page-visible" : "portfolio-page"}>
         <main>
           <Hero />
-          <Stats />
           <Work />
           <Marquee />
           <Skills />

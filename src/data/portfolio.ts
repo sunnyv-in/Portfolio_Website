@@ -186,29 +186,60 @@ export const projectDetails = [
 export const certifications = [
   {
     place: "01",
-    date: "Coursera",
-    event: "C Programming",
-    where: "Duke University",
-    built: "Fundamentals, functions, structured design",
+    date: "2026",
+    event: "Writing, Running, and Fixing Code in C",
+    where: "Duke University · Coursera",
+    built: "C programming, debugging, testing and structured problem solving",
   },
 
   {
     place: "02",
-    date: "Coursera",
-    event: "Python for Everybody",
-    where: "University of Michigan",
-    built: "Python, data handling, APIs",
+    date: "2025",
+    event: "Programming Fundamentals",
+    where: "Duke University · Coursera",
+    built: "Programming fundamentals, logic, functions and structured design",
   },
 
   {
     place: "03",
-    date: "Coursera",
-    event: "Data Analytics using MS Excel",
-    where: "Introduction course",
-    built: "Analysis and reporting basics",
+    date: "2025",
+    event: "Using Python to Access Web Data",
+    where: "University of Michigan · Coursera",
+    built: "Python, web data, APIs and data extraction",
+  },
+
+  {
+    place: "04",
+    date: "2025",
+    event: "Python Data Structures",
+    where: "University of Michigan · Coursera",
+    built: "Lists, dictionaries, tuples, sets and Python data structures",
+  },
+
+  {
+    place: "05",
+    date: "2025",
+    event: "Programming for Everybody (Getting Started with Python)",
+    where: "University of Michigan · Coursera",
+    built: "Python fundamentals, variables, functions and programming basics",
+  },
+
+  {
+    place: "06",
+    date: "2025",
+    event: "Introduction to Data Analysis using Microsoft Excel",
+    where: "Coursera Project Network",
+    built: "Data analysis and reporting using Microsoft Excel",
+  },
+
+  {
+    place: "07",
+    date: "2025",
+    event: "Oracle Cloud Infrastructure AI Foundations Associate",
+    where: "Oracle",
+    built: "Foundational concepts in artificial intelligence and Oracle Cloud",
   },
 ];
-
 
 /* =========================================================
    DYNAMIC STATS
