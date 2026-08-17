@@ -7,7 +7,7 @@ import "./contact-showcase.css";
 import { ContactShowcase } from "./contact-showcase";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-
+import BubbleMenu from "@/components/portfolio/bubble-menu";
 import {
   profile,
   projects,
@@ -83,6 +83,7 @@ export function SiteHeader() {
 
   const header = (
     <header
+      className="desktop-site-header"
       aria-label="Main navigation"
       style={{
         position: "fixed",
@@ -290,7 +291,21 @@ export function SiteHeader() {
     return null;
   }
 
-  return createPortal(header, document.body);
+  return createPortal(
+  <>
+    {header}
+
+    <BubbleMenu
+      logo={
+        <>
+          SV<span>.</span>
+        </>
+      }
+      menuAriaLabel="Toggle navigation"
+    />
+  </>,
+  document.body
+);
 }
 
 /* =========================================================
@@ -1295,472 +1310,600 @@ export function Recognition() {
    ABOUT
 ========================================================= */
 
+/* =========================================================
+   ABOUT
+========================================================= */
+
 export function About() {
   return (
     <section
       id="about"
       className="
-        relative
-        overflow-hidden
-        border-t
-        border-border
+        wrap
         py-24
-        md:py-32
       "
     >
-      <div className="wrap">
+      {/* =====================================================
+          INTRO
+      ===================================================== */}
 
-        {/* =================================================
-            HEADER
-        ================================================= */}
+      <div
+        className="
+          grid
+          gap-12
 
-        <div
-          className="
-            grid
-            gap-8
-            lg:grid-cols-[0.8fr_2fr]
-            lg:items-end
-          "
-        >
-          <div>
-            <p className="eyebrow">
-              About Me
-            </p>
-          </div>
+          lg:grid-cols-[1fr_1fr]
+          lg:items-start
+        "
+      >
+        {/* LEFT — INTRO */}
 
-          <div>
-            <h2
-              className="
-                max-w-5xl
-                text-4xl
-                font-medium
-                leading-[0.95]
-                tracking-[-0.04em]
+        <div>
+          <p className="eyebrow">
+            About Me
+          </p>
 
-                sm:text-5xl
-                md:text-6xl
-                lg:text-7xl
-              "
-              style={{
-                fontFamily:
-                  '"Instrument Serif", Georgia, serif',
-              }}
-            >
-              The person behind
-              <span className="text-signal">
-                {" "}
-                the projects.
-              </span>
-            </h2>
-          </div>
+          <h2
+            className="
+              mt-4
+              max-w-3xl
+              text-4xl
+              font-medium
+              leading-[1.05]
+              tracking-tight
+
+              md:text-5xl
+              lg:text-6xl
+            "
+            style={{
+              fontFamily:
+                '"Instrument Serif", Georgia, serif',
+            }}
+          >
+            The person behind the{" "}
+            <span className="text-signal">
+              projects.
+            </span>
+          </h2>
         </div>
 
-        {/* =================================================
-            INTRO
-        ================================================= */}
+        {/* RIGHT — PERSONAL INTRO */}
 
         <div
           className="
-            mt-16
-            grid
-            gap-12
-
-            lg:grid-cols-[1.2fr_0.8fr]
-            lg:gap-20
+            lg:pt-12
           "
         >
-          <div>
-            <p
-              className="
-                max-w-3xl
-                text-xl
-                leading-relaxed
-                text-foreground
+          <p
+            className="
+              text-xl
+              font-medium
+              leading-relaxed
+              text-foreground
 
-                md:text-2xl
-              "
-            >
-              I'm Sunny Verma, a B.Tech CS-AIML student
-              from Delhi who enjoys building things that
-              I can call my own.
-            </p>
+              md:text-2xl
+            "
+          >
+            I'm Sunny Verma, a B.Tech CS-AIML
+            student from Delhi who enjoys building
+            things I can call my own.
+          </p>
 
-            <p
-              className="
-                mt-6
-                max-w-2xl
-                text-base
-                leading-8
-                text-muted-foreground
+          <p
+            className="
+              mt-6
+              max-w-2xl
+              text-base
+              leading-relaxed
+              text-muted-foreground
 
-                md:text-lg
-              "
-            >
-              I'm still figuring out exactly where
-              technology will take me, but I know that
-              I enjoy turning an idea into something real
-              and learning through the process of making it.
-            </p>
-          </div>
+              md:text-lg
+            "
+          >
+            I don't remember exactly when I became
+            interested in programming. What I do know
+            is that I enjoy taking an idea, figuring
+            out what I need to learn, dealing with the
+            problems along the way, and eventually
+            turning it into something real.
+          </p>
+        </div>
+      </div>
 
-          {/* PERSONAL SIDE */}
+      {/* =====================================================
+          BEYOND TECHNOLOGY
+      ===================================================== */}
+
+      <div
+        className="
+          mt-20
+          grid
+          gap-10
+
+          lg:grid-cols-[1fr_1.5fr]
+          lg:items-start
+        "
+      >
+        <div>
+          <p className="eyebrow">
+            Beyond Technology
+          </p>
+
+          <h3
+            className="
+              mt-4
+              text-3xl
+              font-medium
+              tracking-tight
+
+              md:text-4xl
+            "
+          >
+            There's more to me
+            <br />
+            than code.
+          </h3>
+        </div>
+
+        <div>
+          <p
+            className="
+              max-w-3xl
+              text-lg
+              leading-relaxed
+              text-muted-foreground
+
+              md:text-xl
+            "
+          >
+            When I'm away from code, I enjoy going
+            out, playing games, watching anime,
+            reading manga and listening to music.
+          </p>
 
           <div
             className="
-              rounded-[24px]
-              border
-              border-white/[0.10]
-              bg-white/[0.025]
-              p-6
-              backdrop-blur-md
+              mt-7
+              flex
+              flex-wrap
+              gap-2
+            "
+          >
+            {[
+              "🎮 Games",
+              "🎌 Anime",
+              "📖 Manga",
+              "🎵 Music",
+              "🌆 Outing",
+            ].map((interest) => (
+              <span
+                key={interest}
+                className="
+                  rounded-full
+                  border
+                  border-border
+                  px-4
+                  py-2
+                  text-sm
+                  text-muted-foreground
+                "
+              >
+                {interest}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
 
-              md:p-8
+      {/* =====================================================
+          HOW I LEARN
+      ===================================================== */}
+
+      <div
+        className="
+          mt-24
+          grid
+          gap-10
+
+          lg:grid-cols-[1fr_1.5fr]
+          lg:items-start
+        "
+      >
+        {/* LEFT */}
+
+        <div>
+          <p className="eyebrow">
+            How I Learn
+          </p>
+
+          <h3
+            className="
+              mt-4
+              text-3xl
+              font-medium
+              leading-tight
+              tracking-tight
+
+              md:text-5xl
+            "
+          >
+            I learn best
+            <br />
+            by building.
+          </h3>
+        </div>
+
+        {/* RIGHT */}
+
+        <div>
+          <p
+            className="
+              text-xl
+              font-medium
+              leading-relaxed
+              text-foreground
+
+              md:text-2xl
+            "
+          >
+            Every project brings a different
+            challenge, and those challenges are
+            where I learn the most.
+          </p>
+
+          <p
+            className="
+              mt-6
+              max-w-3xl
+              text-base
+              leading-relaxed
+              text-muted-foreground
+
+              md:text-lg
+            "
+          >
+            Whether something works on the first
+            attempt or completely breaks, I enjoy
+            figuring out why, learning from the
+            problem and making it work.
+          </p>
+
+          {/* LEARNING PROCESS */}
+
+          <div
+            className="
+              mt-8
+              flex
+              flex-wrap
+              items-center
+              gap-3
+              text-sm
+              text-muted-foreground
+            "
+          >
+            {[
+              ["01", "Learn"],
+              ["02", "Build"],
+              ["03", "Break"],
+              ["04", "Understand"],
+              ["05", "Improve"],
+            ].map(([number, label], index, array) => (
+              <div
+                key={number}
+                className="
+                  flex
+                  items-center
+                  gap-3
+                "
+              >
+                <span
+                  className="
+                    flex
+                    h-10
+                    w-10
+                    items-center
+                    justify-center
+                    rounded-full
+                    border
+                    border-signal/40
+                    text-xs
+                    font-semibold
+                    text-signal
+                  "
+                >
+                  {number}
+                </span>
+
+                <span>
+                  {label}
+                </span>
+
+                {index < array.length - 1 && (
+                  <span className="text-signal">
+                    →
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* =====================================================
+          WHY CS + AI/ML
+      ===================================================== */}
+
+      <div
+        className="
+          mt-24
+          overflow-hidden
+          rounded-[24px]
+          border
+          border-border
+          bg-white/[0.025]
+        "
+      >
+        <div
+          className="
+            grid
+
+            lg:grid-cols-[1fr_1.5fr]
+          "
+        >
+          {/* LEFT */}
+
+          <div
+            className="
+              border-b
+              border-border
+              p-7
+
+              lg:border-b-0
+              lg:border-r
+              lg:p-10
             "
           >
             <p className="eyebrow">
-              Beyond Technology
-            </p>
-
-            <p
-              className="
-                mt-5
-                text-sm
-                leading-7
-                text-muted-foreground
-
-                md:text-base
-              "
-            >
-              When I'm away from code, I enjoy going
-              out, playing games, watching anime, reading
-              manga and listening to music.
-            </p>
-
-            <div
-              className="
-                mt-7
-                flex
-                flex-wrap
-                gap-2
-              "
-            >
-              {[
-                "🎮 Games",
-                "🎌 Anime",
-                "📖 Manga",
-                "🎵 Music",
-                "🌆 Outing",
-              ].map((interest) => (
-                <span
-                  key={interest}
-                  className="
-                    rounded-full
-                    border
-                    border-white/[0.10]
-                    bg-black/[0.20]
-                    px-4
-                    py-2
-                    text-xs
-                    text-muted-foreground
-                    transition-all
-                    duration-300
-
-                    hover:border-signal
-                    hover:text-foreground
-                  "
-                >
-                  {interest}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* =================================================
-            HOW I LEARN
-        ================================================= */}
-
-        <div
-          className="
-            mt-24
-            grid
-            gap-10
-
-            lg:grid-cols-[0.7fr_1.3fr]
-            lg:gap-20
-          "
-        >
-          <div>
-            <p className="eyebrow">
-              How I Learn
+              Why CS + AI/ML?
             </p>
 
             <h3
               className="
-                mt-4
+                mt-5
+                max-w-lg
                 text-3xl
                 font-medium
+                leading-tight
                 tracking-tight
 
                 md:text-4xl
               "
             >
-              I learn best by building.
+              Technology with{" "}
+              <span className="text-signal">
+                real-world reach.
+              </span>
             </h3>
           </div>
 
-          <div>
+          {/* RIGHT */}
+
+          <div className="p-7 lg:p-10">
             <p
               className="
-                max-w-3xl
                 text-lg
-                leading-8
+                font-medium
+                leading-relaxed
                 text-foreground
 
                 md:text-xl
               "
             >
-              Every project brings a different challenge,
-              and those challenges are where I learn the
-              most.
+              I chose Computer Science with AI & ML
+              because I wanted to study a field that
+              is still evolving and has the potential
+              to solve problems far beyond traditional
+              software.
             </p>
 
             <p
               className="
-                mt-5
-                max-w-3xl
+                mt-6
                 text-base
-                leading-8
+                leading-relaxed
                 text-muted-foreground
 
                 md:text-lg
               "
             >
-              Whether something works on the first attempt
-              or completely breaks, I enjoy figuring out
-              why, learning from the problem and making it
-              work.
+              From agriculture and manufacturing to
+              healthcare, I like the idea that what I
+              learn can eventually be applied to
+              problems that actually exist outside a
+              screen.
             </p>
+
+            {/* AREAS */}
 
             <div
               className="
                 mt-8
-                flex
-                flex-wrap
-                gap-3
+                grid
+                overflow-hidden
+                rounded-xl
+                border
+                border-border
+
+                sm:grid-cols-2
+                lg:grid-cols-4
               "
             >
               {[
-                "Learn",
-                "Build",
-                "Break",
-                "Understand",
-                "Improve",
-              ].map((step, index) => (
+                "Agriculture",
+                "Healthcare",
+                "Manufacturing",
+                "Technology",
+              ].map((area) => (
                 <div
-                  key={step}
+                  key={area}
                   className="
-                    flex
-                    items-center
-                    gap-3
+                    px-4
+                    py-4
+                    text-center
+                    text-sm
+                    text-muted-foreground
+
+                    border-b
+                    border-border
+                    last:border-b-0
+
+                    sm:[&:nth-child(odd)]:border-r
+                    lg:border-b-0
+                    lg:border-r
+                    lg:last:border-r-0
                   "
                 >
-                  <span
-                    className="
-                      flex
-                      h-9
-                      w-9
-                      items-center
-                      justify-center
-                      rounded-full
-                      border
-                      border-signal/40
-                      text-xs
-                      font-semibold
-                      text-signal
-                    "
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  <span
-                    className="
-                      text-sm
-                      text-muted-foreground
-                    "
-                  >
-                    {step}
-                  </span>
-
-                  {index < 4 && (
-                    <span
-                      className="
-                        hidden
-                        text-signal/50
-                        sm:inline
-                      "
-                    >
-                      →
-                    </span>
-                  )}
+                  {area}
                 </div>
               ))}
             </div>
           </div>
         </div>
+      </div>
 
-        {/* =================================================
-            WHY AI / ML
-        ================================================= */}
+      {/* =====================================================
+          WHAT I'M BUILDING
+      ===================================================== */}
 
-        <div
-          className="
-            mt-24
-            overflow-hidden
-            rounded-[28px]
-            border
-            border-white/[0.10]
-            bg-white/[0.025]
-          "
-        >
-          <div
+      <div
+        className="
+          mt-24
+          grid
+          gap-10
+
+          lg:grid-cols-[1fr_1.5fr]
+          lg:items-center
+        "
+      >
+        {/* LEFT */}
+
+        <div>
+          <p className="eyebrow">
+            What I'm Building
+          </p>
+
+          <h3
             className="
-              grid
+              mt-4
+              max-w-xl
+              text-4xl
+              font-medium
+              leading-tight
+              tracking-tight
 
-              lg:grid-cols-[1fr_1.2fr]
+              md:text-5xl
             "
           >
-            <div
-              className="
-                border-b
-                border-white/[0.08]
-                p-7
-
-                md:p-10
-
-                lg:border-b-0
-                lg:border-r
-              "
-            >
-              <p className="eyebrow">
-                Why CS + AI/ML?
-              </p>
-
-              <h3
-                className="
-                  mt-5
-                  text-3xl
-                  font-medium
-                  leading-tight
-                  tracking-tight
-
-                  md:text-4xl
-                "
-              >
-                Technology with
-                <span className="text-signal">
-                  {" "}
-                  real-world reach.
-                </span>
-              </h3>
-            </div>
-
-            <div className="p-7 md:p-10">
-              <p
-                className="
-                  text-base
-                  leading-8
-                  text-foreground
-
-                  md:text-lg
-                "
-              >
-                I chose Computer Science with Artificial
-                Intelligence and Machine Learning because
-                I see AI as a future-oriented technology
-                with applications far beyond software.
-              </p>
-
-              <p
-                className="
-                  mt-5
-                  text-base
-                  leading-8
-                  text-muted-foreground
-
-                  md:text-lg
-                "
-              >
-                From agriculture and manufacturing to
-                healthcare and other industries, intelligent
-                systems can change how real-world problems
-                are approached and solved.
-              </p>
-
-              <div
-                className="
-                  mt-8
-                  grid
-                  grid-cols-2
-                  gap-px
-                  overflow-hidden
-                  rounded-2xl
-                  border
-                  border-white/[0.08]
-                  bg-white/[0.08]
-
-                  sm:grid-cols-4
-                "
-              >
-                {[
-                  "Agriculture",
-                  "Healthcare",
-                  "Manufacturing",
-                  "Technology",
-                ].map((field) => (
-                  <div
-                    key={field}
-                    className="
-                      bg-background
-                      px-4
-                      py-5
-                      text-center
-                      text-xs
-                      font-medium
-                      text-muted-foreground
-                    "
-                  >
-                    {field}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+            Ideas are more
+            <br />
+            interesting when
+            <br />
+            they become{" "}
+            <span className="text-signal">
+              real.
+            </span>
+          </h3>
         </div>
 
-        {/* =================================================
-            WHAT I'M BUILDING
-        ================================================= */}
+        {/* RIGHT */}
 
+        <div>
+          <p
+            className="
+              text-xl
+              font-medium
+              leading-relaxed
+              text-foreground
+
+              md:text-2xl
+            "
+          >
+            My projects are where I put my learning
+            into practice.
+          </p>
+
+          <p
+            className="
+              mt-6
+              text-base
+              leading-relaxed
+              text-muted-foreground
+
+              md:text-lg
+            "
+          >
+            I like taking an idea, learning whatever
+            I need, dealing with the problems along
+            the way and eventually having something I
+            can look at and say:
+          </p>
+
+          <div
+            className="
+              mt-7
+              border-l
+              border-signal
+              pl-6
+            "
+          >
+            <p
+              className="
+                text-2xl
+                font-semibold
+                tracking-tight
+                text-foreground
+
+                md:text-3xl
+              "
+            >
+              "I built this."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* =====================================================
+          WHERE I'M GOING
+      ===================================================== */}
+
+      <div
+        className="
+          mt-24
+          border-t
+          border-border
+          pt-16
+        "
+      >
         <div
           className="
-            mt-24
             grid
             gap-10
 
             lg:grid-cols-[1fr_1.5fr]
-            lg:items-center
+            lg:items-start
           "
         >
+          {/* LEFT */}
+
           <div>
             <p className="eyebrow">
-              What I'm Building
+              Where I'm Going
             </p>
 
             <h3
               className="
                 mt-4
-                text-3xl
+                text-4xl
                 font-medium
                 leading-tight
                 tracking-tight
@@ -1768,258 +1911,158 @@ export function About() {
                 md:text-5xl
               "
             >
-              Ideas are more
-              interesting when
-              they become real.
+              Still learning.
+              <br />
+              Still building.
             </h3>
           </div>
+
+          {/* RIGHT */}
 
           <div>
             <p
               className="
-                max-w-3xl
-                text-lg
-                leading-8
+                text-xl
+                font-medium
+                leading-relaxed
                 text-foreground
 
-                md:text-xl
+                md:text-2xl
               "
             >
-              My projects are where I put my learning
-              into practice.
-            </p>
-
-            <p
-              className="
-                mt-5
-                max-w-3xl
-                text-base
-                leading-8
-                text-muted-foreground
-
-                md:text-lg
-              "
-            >
-              I like taking an idea, learning whatever I
-              need, dealing with the problems along the way
-              and eventually having something I can look at
-              and say:
+              Over the next few years, I want to grow
+              into an AI/ML engineer capable of using
+              technology to solve meaningful
+              real-world problems.
             </p>
 
             <div
               className="
                 mt-8
-                border-l-2
-                border-signal
-                pl-6
+                flex
+                flex-wrap
+                gap-2
               "
             >
-              <p
-                className="
-                  text-2xl
-                  font-medium
-                  tracking-tight
-                  text-foreground
-
-                  md:text-3xl
-                "
-              >
-                "I built this."
-              </p>
+              {[
+                "AI / ML Engineer",
+                "Real-world Problems",
+                "Useful Technology",
+              ].map((goal) => (
+                <span
+                  key={goal}
+                  className="
+                    rounded-full
+                    border
+                    border-signal/40
+                    px-4
+                    py-2
+                    text-sm
+                    text-foreground
+                  "
+                >
+                  {goal}
+                </span>
+              ))}
             </div>
           </div>
         </div>
+      </div>
 
-        {/* =================================================
-            WHERE I'M GOING
-        ================================================= */}
+      {/* =====================================================
+          EDUCATION
+      ===================================================== */}
 
+      <div className="mt-24">
         <div
           className="
-            mt-24
-            border-t
+            flex
+            items-baseline
+            justify-between
+            gap-6
+            border-b
             border-border
-            pt-16
+            pb-5
           "
         >
-          <div
-            className="
-              grid
-              gap-10
+          <p className="eyebrow">
+            Education
+          </p>
 
-              lg:grid-cols-[0.7fr_1.3fr]
-              lg:gap-20
-            "
-          >
-            <div>
-              <p className="eyebrow">
-                Where I'm Going
-              </p>
-
-              <h3
-                className="
-                  mt-4
-                  text-3xl
-                  font-medium
-                  tracking-tight
-
-                  md:text-5xl
-                "
-              >
-                Still learning.
-                <br />
-                Still building.
-              </h3>
-            </div>
-
-            <div>
-              <p
-                className="
-                  max-w-3xl
-                  text-lg
-                  leading-8
-                  text-foreground
-
-                  md:text-xl
-                "
-              >
-                Over the next few years, I want to grow
-                into an AI/ML engineer capable of using
-                technology to solve meaningful real-world
-                problems.
-              </p>
-
-              <div
-                className="
-                  mt-10
-                  flex
-                  flex-wrap
-                  gap-3
-                "
-              >
-                {[
-                  "AI / ML Engineer",
-                  "Real-world Problems",
-                  "Useful Technology",
-                ].map((goal) => (
-                  <span
-                    key={goal}
-                    className="
-                      rounded-full
-                      border
-                      border-signal/30
-                      bg-signal/[0.04]
-                      px-5
-                      py-2.5
-                      text-xs
-                      font-medium
-                      text-foreground
-                    "
-                  >
-                    {goal}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+          <p className="eyebrow">
+            My path so far
+          </p>
         </div>
 
-        {/* =================================================
-            EXISTING EDUCATION TIMELINE
-        ================================================= */}
-
-        <div className="mt-24">
-          <div
-            className="
-              mb-8
-              flex
-              items-baseline
-              justify-between
-              gap-6
-              border-b
-              border-border
-              pb-5
-            "
-          >
-            <p className="eyebrow">
-              Education
-            </p>
-
-            <span
+        <ul>
+          {timeline.map((item, index) => (
+            <li
+              key={item.title}
               className="
-                text-xs
-                uppercase
-                tracking-[0.16em]
-                text-muted-foreground
+                grid
+                gap-5
+                border-b
+                border-border
+                py-7
+
+                md:grid-cols-[70px_1fr_auto]
+                md:items-center
               "
             >
-              My path so far
-            </span>
-          </div>
+              {/* NUMBER */}
 
-          <ul>
-            {timeline.map((item, index) => (
-              <li
-                key={item.title}
+              <span
                 className="
-                  grid
-                  gap-4
-                  border-b
-                  border-border
-                  py-6
-
-                  md:grid-cols-[80px_1fr_auto]
-                  md:items-center
+                  text-sm
+                  font-semibold
+                  text-signal
                 "
               >
-                <span
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              {/* DETAILS */}
+
+              <div>
+                <h3
                   className="
-                    text-sm
+                    text-lg
                     font-medium
-                    text-signal
+
+                    md:text-xl
                   "
                 >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                  {item.title}
+                </h3>
 
-                <div>
-                  <h3
-                    className="
-                      text-base
-                      font-medium
-
-                      md:text-lg
-                    "
-                  >
-                    {item.title}
-                  </h3>
-
-                  <p
-                    className="
-                      mt-1
-                      text-sm
-                      text-muted-foreground
-                    "
-                  >
-                    {item.meta}
-                  </p>
-                </div>
-
-                <span
+                <p
                   className="
-                    text-xs
-                    uppercase
-                    tracking-[0.16em]
+                    mt-1
+                    text-sm
                     text-muted-foreground
+
+                    md:text-base
                   "
                 >
-                  {item.when}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+                  {item.meta}
+                </p>
+              </div>
 
+              {/* STATUS */}
+
+              <span
+                className="
+                  text-xs
+                  uppercase
+                  tracking-[0.16em]
+                  text-muted-foreground
+                "
+              >
+                {item.when}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
