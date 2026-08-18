@@ -1,566 +1,405 @@
 /* =========================================================
-   MOBILE BUBBLE MENU
+   BUBBLE MENU
 ========================================================= */
 
 .bubble-menu {
+  position: fixed;
+
+  top: 14px;
+  left: 0;
+  right: 0;
+
   display: none;
+
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 18px;
+
+  z-index: 100000;
+
+  pointer-events: none;
 }
 
 
 /* =========================================================
-   MOBILE ONLY
+   LOGO
+========================================================= */
+
+.bubble-logo-button {
+  width: auto;
+  min-width: 60px;
+  min-height: 48px;
+
+  padding: 0 14px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 999px;
+
+  border: 1px solid rgba(200, 255, 0, 0.22);
+
+  background: rgba(8, 10, 8, 0.78);
+
+  color: #f5f5f0;
+
+  text-decoration: none;
+
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.025),
+    0 8px 30px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(200, 255, 0, 0.04);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  pointer-events: auto;
+
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    background 300ms ease;
+}
+
+.bubble-logo-button:hover {
+  border-color: rgba(200, 255, 0, 0.45);
+
+  box-shadow:
+    0 0 0 1px rgba(200, 255, 0, 0.06),
+    0 8px 30px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(200, 255, 0, 0.08);
+}
+
+
+/* =========================================================
+   MENU TOGGLE
+========================================================= */
+
+.bubble-toggle {
+  width: 48px;
+  height: 48px;
+
+  display: inline-flex;
+
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  padding: 0;
+
+  border-radius: 999px;
+
+  border: 1px solid rgba(200, 255, 0, 0.35);
+
+  background: rgba(8, 10, 8, 0.82);
+
+  cursor: pointer;
+
+  pointer-events: auto;
+
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.025),
+    0 8px 30px rgba(0, 0, 0, 0.45);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease,
+    transform 300ms ease;
+}
+
+.bubble-toggle:hover {
+  border-color: var(--signal);
+
+  box-shadow:
+    0 0 0 1px rgba(200, 255, 0, 0.08),
+    0 8px 30px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(200, 255, 0, 0.12);
+}
+
+
+/* =========================================================
+   HAMBURGER
+========================================================= */
+
+.bubble-toggle > span {
+  width: 20px;
+  height: 1.5px;
+
+  display: block;
+
+  background: var(--signal);
+
+  border-radius: 999px;
+
+  transition:
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease;
+}
+
+.bubble-toggle.open > span:first-child {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.bubble-toggle.open > span:last-child {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+
+/* =========================================================
+   MENU OVERLAY
+========================================================= */
+
+.bubble-menu-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 99998;
+
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: auto;
+
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(200, 255, 0, 0.055),
+      transparent 38%
+    ),
+    rgba(3, 5, 3, 0.92);
+
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+
+/* =========================================================
+   BACKDROP
+========================================================= */
+
+.bubble-menu-backdrop {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   MENU LIST
+========================================================= */
+
+.bubble-menu-list {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+  max-width: 620px;
+
+  margin: 0 auto;
+
+  padding: 80px 24px 30px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 10px;
+
+  list-style: none;
+}
+
+
+/* =========================================================
+   MENU ITEM
+========================================================= */
+
+.bubble-menu-item {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: center;
+}
+
+
+/* =========================================================
+   MENU LINK
+========================================================= */
+
+.bubble-menu-link {
+  width: 100%;
+
+  min-height: 68px;
+
+  padding: 0 24px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  position: relative;
+
+  border-radius: 999px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.035),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  color: #f5f5f0;
+
+  text-decoration: none;
+
+  font-family: "Inter", system-ui, sans-serif;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.14em;
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.28);
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.bubble-menu-link:hover {
+  background: var(--signal);
+
+  color: #050505;
+
+  border-color: var(--signal);
+
+  box-shadow:
+    0 0 30px rgba(200, 255, 0, 0.12);
+
+  transform: scale(1.025);
+}
+
+.bubble-menu-link:active {
+  transform: scale(0.97);
+}
+
+
+/* =========================================================
+   LINK LABEL
+========================================================= */
+
+.bubble-menu-link > span {
+  display: inline-block;
+
+  line-height: 1.2;
+
+  will-change:
+    transform,
+    opacity;
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+.bubble-menu-link small {
+  position: absolute;
+
+  right: 24px;
+
+  color: rgba(255, 255, 255, 0.35);
+
+  font-size: 9px;
+
+  letter-spacing: 0.15em;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.bubble-menu-footer {
+  position: absolute;
+
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  color: rgba(255, 255, 255, 0.4);
+
+  font-size: 9px;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.12em;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   MOBILE
 ========================================================= */
 
 @media (max-width: 767px) {
 
-  /* -------------------------------------------------------
-     HEADER
-  ------------------------------------------------------- */
-
   .bubble-menu {
-    position: fixed;
-
-    top: 0;
-    left: 0;
-    right: 0;
-
-    height: 76px;
-
-    padding:
-      14px
-      20px;
-
     display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    z-index: 100000;
-
-    pointer-events: none;
-
-    box-sizing: border-box;
   }
 
-
-  /* -------------------------------------------------------
-     LOGO
-  ------------------------------------------------------- */
-
-  .bubble-logo-button {
-    pointer-events: auto;
-
-    display: inline-flex;
-
-    align-items: center;
-    justify-content: center;
-
-    height: 48px;
-
-    padding:
-      0 17px;
-
-    border-radius: 999px;
-
-    border:
-      1px solid
-      rgba(255, 255, 255, 0.12);
-
-    background:
-      rgba(8, 10, 8, 0.72);
-
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
-    color:
-      var(--foreground, #f5f5f0);
-
-    text-decoration: none;
-
-    font-family:
-      "Instrument Serif",
-      Georgia,
-      serif;
-
-    font-size: 27px;
-
-    line-height: 1;
-
-    letter-spacing: -0.04em;
-
-    box-shadow:
-      0 10px 30px
-      rgba(0, 0, 0, 0.25);
-
-    transition:
-      border-color 250ms ease,
-      background 250ms ease;
-  }
-
-
-  .bubble-logo-button span {
-    color:
-      var(--signal, #b8ff00);
-  }
-
-
-  .bubble-logo-button:active {
-    transform: scale(0.96);
-  }
-
-
-  /* -------------------------------------------------------
-     MENU TOGGLE
-  ------------------------------------------------------- */
-
-  .bubble-toggle {
-    pointer-events: auto;
-
-    position: relative;
-
-    width: 48px;
-    height: 48px;
-
-    padding: 0;
-
-    border-radius: 50%;
-
-    border:
-      1px solid
-      rgba(184, 255, 0, 0.45);
-
-    background:
-      rgba(10, 12, 10, 0.82);
-
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    flex-direction: column;
-
-    cursor: pointer;
-
-    box-shadow:
-      0 0 0 1px
-      rgba(184, 255, 0, 0.05),
-      0 8px 30px
-      rgba(0, 0, 0, 0.35);
-
-    transition:
-      border-color 250ms ease,
-      background 250ms ease,
-      box-shadow 250ms ease,
-      transform 250ms ease;
-  }
-
-
-  .bubble-toggle span {
-    display: block;
-
-    width: 19px;
-    height: 1.5px;
-
-    border-radius: 999px;
-
-    background:
-      var(--signal, #b8ff00);
-
-    transition:
-      transform 300ms
-      cubic-bezier(
-        0.16,
-        1,
-        0.3,
-        1
-      ),
-      opacity 200ms ease;
-  }
-
-
-  .bubble-toggle span + span {
-    margin-top: 6px;
-  }
-
-
-  .bubble-toggle.open {
-    background:
-      rgba(184, 255, 0, 0.10);
-
-    border-color:
-      rgba(184, 255, 0, 0.75);
-
-    box-shadow:
-      0 0 25px
-      rgba(184, 255, 0, 0.15);
-  }
-
-
-  .bubble-toggle.open span:first-child {
-    transform:
-      translateY(3.75px)
-      rotate(45deg);
-  }
-
-
-  .bubble-toggle.open span:last-child {
-    transform:
-      translateY(-3.75px)
-      rotate(-45deg);
-  }
-
-
-  /* =======================================================
-     MENU OVERLAY
-  ======================================================= */
-
-  .bubble-menu-overlay {
-    position: fixed;
-
-    inset: 0;
-
-    z-index: 99999;
-
-    display: none;
-
-    align-items: center;
-    justify-content: center;
-
-    overflow: hidden;
-  }
-
-
-  /* -------------------------------------------------------
-     BACKDROP
-  ------------------------------------------------------- */
-
-  .bubble-menu-backdrop {
-    position: absolute;
-
-    inset: 0;
-
-    background:
-      rgba(3, 5, 3, 0.96);
-
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }
-
-
-  /*
-   * Subtle lime atmosphere.
-   */
-
-  .bubble-menu-backdrop::before {
-    content: "";
-
-    position: absolute;
-
-    width: 420px;
-    height: 420px;
-
-    top: -170px;
-    right: -160px;
-
-    border-radius: 50%;
-
-    background:
-      radial-gradient(
-        circle,
-        rgba(184, 255, 0, 0.13)
-        0%,
-        rgba(184, 255, 0, 0.04)
-        35%,
-        transparent
-        70%
-      );
-
-    pointer-events: none;
-  }
-
-
-  .bubble-menu-backdrop::after {
-    content: "";
-
-    position: absolute;
-
-    width: 320px;
-    height: 320px;
-
-    bottom: -150px;
-    left: -120px;
-
-    border-radius: 50%;
-
-    background:
-      radial-gradient(
-        circle,
-        rgba(184, 255, 0, 0.08)
-        0%,
-        transparent
-        70%
-      );
-
-    pointer-events: none;
-  }
-
-
-  /* =======================================================
-     MENU LIST
-  ======================================================= */
-
-  .bubble-menu-list {
-    position: relative;
-
-    z-index: 2;
-
-    width: 100%;
-
-    margin: 0;
-    padding:
-      90px
-      24px
-      100px;
-
-    list-style: none;
-
-    box-sizing: border-box;
-
-    display: flex;
-
-    flex-direction: column;
-
-    gap: 10px;
-  }
-
-
-  .bubble-menu-item {
-    width: 100%;
-  }
-
-
-  /* -------------------------------------------------------
-     MENU LINK
-  ------------------------------------------------------- */
-
-  .bubble-menu-link {
-    position: relative;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    width: 100%;
-
-    min-height: 72px;
-
-    padding:
-      0 22px;
-
-    box-sizing: border-box;
-
-    border:
-      1px solid
-      rgba(255, 255, 255, 0.10);
-
-    border-radius: 22px;
-
-    background:
-      rgba(255, 255, 255, 0.025);
-
-    color:
-      var(--foreground, #f5f5f0);
-
-    text-decoration: none;
-
-    overflow: hidden;
-
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-
-    transition:
-      background 250ms ease,
-      border-color 250ms ease,
-      transform 250ms ease;
-  }
-
-
-  .bubble-menu-link::before {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    top: 0;
-    bottom: 0;
-
-    width: 3px;
-
-    background:
-      var(--signal, #b8ff00);
-
-    transform:
-      scaleY(0);
-
-    transform-origin:
-      center;
-
-    transition:
-      transform 250ms ease;
-  }
-
-
-  .bubble-menu-link span {
-    position: relative;
-
-    font-family:
-      "Instrument Serif",
-      Georgia,
-      serif;
-
-    font-size: 34px;
-
-    line-height: 1;
-
-    letter-spacing: -0.025em;
-  }
-
-
-  .bubble-menu-link small {
-    position: relative;
-
-    color:
-      var(--signal, #b8ff00);
-
-    font-size: 10px;
-
-    font-weight: 700;
-
-    letter-spacing:
-      0.14em;
-  }
-
-
-  .bubble-menu-link:hover,
-  .bubble-menu-link:focus-visible {
-    background:
-      rgba(184, 255, 0, 0.07);
-
-    border-color:
-      rgba(184, 255, 0, 0.35);
-
-    transform:
-      translateX(5px);
-  }
-
-
-  .bubble-menu-link:hover::before,
-  .bubble-menu-link:focus-visible::before {
-    transform:
-      scaleY(1);
-  }
-
-
-  .bubble-menu-link:active {
-    transform:
-      translateX(2px)
-      scale(0.98);
-  }
-
-
-  /* =======================================================
-     FOOTER
-  ======================================================= */
-
-  .bubble-menu-footer {
-    position: absolute;
-
-    z-index: 3;
-
-    left: 24px;
-    right: 24px;
-    bottom: 28px;
-
-    display: flex;
-
-    justify-content: space-between;
-
-    gap: 16px;
-
-    color:
-      rgba(255, 255, 255, 0.42);
-
-    font-size: 9px;
-
-    font-weight: 600;
-
-    text-transform: uppercase;
-
-    letter-spacing:
-      0.14em;
-  }
-
-
-  .bubble-menu-footer span:last-child {
-    color:
-      var(--signal, #b8ff00);
-  }
 }
 
 
 /* =========================================================
-   VERY SMALL PHONES
+   DESKTOP
 ========================================================= */
 
-@media (max-width: 380px) {
+@media (min-width: 768px) {
 
   .bubble-menu {
-    padding-left: 16px;
-    padding-right: 16px;
+    display: none;
   }
 
-  .bubble-logo-button {
-    height: 44px;
-
-    padding:
-      0 15px;
-
-    font-size: 25px;
+  .bubble-menu-overlay {
+    display: none !important;
   }
 
-  .bubble-toggle {
-    width: 44px;
-    height: 44px;
-  }
-
-  .bubble-menu-list {
-    padding:
-      82px
-      16px
-      90px;
-  }
-
-  .bubble-menu-link {
-    min-height: 64px;
-
-    padding:
-      0 18px;
-
-    border-radius: 18px;
-  }
-
-  .bubble-menu-link span {
-    font-size: 30px;
-  }
-
-  .bubble-menu-footer {
-    left: 16px;
-    right: 16px;
-
-    font-size: 8px;
-  }
 }

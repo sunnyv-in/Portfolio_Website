@@ -15,10 +15,8 @@
 
 .recognition-stage {
   position: relative;
-
   width: 100%;
   min-height: 100vh;
-
   overflow: hidden;
 
   display: flex;
@@ -44,7 +42,6 @@
 
 .recognition-heading {
   position: relative;
-
   z-index: 100;
 
   flex-shrink: 0;
@@ -59,16 +56,10 @@
 .recognition-heading h2 {
   margin: 18px 0 0;
 
-  font-size: clamp(
-    3.8rem,
-    7vw,
-    7rem
-  );
-
+  font-size: clamp(3.8rem, 7vw, 7rem);
   line-height: 0.92;
 
   font-weight: 400;
-
   letter-spacing: -0.055em;
 
   color: #f4f3ef;
@@ -78,35 +69,25 @@
 
 
 /* =========================================================
-   CARD STAGE
+   DESKTOP CARD STAGE
 ========================================================= */
 
 .recognition-card-stage {
   position: relative;
 
-  width: min(
-    calc(100% - 100px),
-    1200px
-  );
-
+  width: min(calc(100% - 100px), 1200px);
   height: 430px;
 
   margin: 55px auto 0;
 
   flex-shrink: 0;
 
-  /*
-   * This is the critical part.
-   *
-   * All rows occupy exactly the same physical area.
-   */
-
   isolation: isolate;
 }
 
 
 /* =========================================================
-   ROW
+   DESKTOP ROW
 ========================================================= */
 
 .recognition-row {
@@ -117,36 +98,14 @@
   width: 100%;
   height: 100%;
 
-  /*
-   * Prevent hidden rows from interfering with
-   * mouse interaction.
-   */
-
   pointer-events: none;
 
-  will-change:
-    transform,
-    opacity,
-    filter;
+  will-change: transform, opacity, filter;
 
   transform-origin: center center;
 
   backface-visibility: hidden;
-
   -webkit-backface-visibility: hidden;
-
-  /*
-   * ======================================================
-   * RESTING (pre-JS) STATE
-   * ======================================================
-   *
-   * Rows 2+ start hidden purely through CSS, matching the
-   * values GSAP will hand off to. This is what makes row 1
-   * visible immediately on first paint — including on a
-   * direct #achievements hash jump — instead of waiting for
-   * GSAP's bundle to load and run before anything looks
-   * correct. See .recognition-row--first below for row 1.
-   */
 
   opacity: 0;
 
@@ -155,34 +114,35 @@
   filter: blur(14px);
 }
 
-
-/* =========================================================
-   FIRST ROW — always visible by default
-========================================================= */
-
 .recognition-row--first {
   opacity: 1;
-
   transform: none;
-
   filter: none;
 }
 
 
 /* =========================================================
-   THREE COLUMN GRID
+   DESKTOP THREE COLUMN GRID
 ========================================================= */
 
 .recognition-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 20px;
 
   width: 100%;
   height: 100%;
+}
+
+
+/* =========================================================
+   MOBILE STAGE
+========================================================= */
+
+.recognition-mobile-stage {
+  display: none;
 }
 
 
@@ -198,13 +158,7 @@
 
   overflow: hidden;
 
-  border: 1px solid rgba(
-    255,
-    255,
-    255,
-    0.10
-  );
-
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 26px;
 
   background:
@@ -215,25 +169,10 @@
     );
 
   box-shadow:
-    inset 0 1px 0 rgba(
-      255,
-      255,
-      255,
-      0.035
-    ),
-    0 30px 70px rgba(
-      0,
-      0,
-      0,
-      0.28
-    );
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 30px 70px rgba(0, 0, 0, 0.28);
 
   isolation: isolate;
-
-  /*
-   * The card itself stays sharp.
-   * GSAP applies blur to the row while it is emerging.
-   */
 
   will-change: transform;
 }
@@ -247,7 +186,6 @@
   content: "";
 
   position: absolute;
-
   inset: 0;
 
   z-index: -1;
@@ -257,12 +195,7 @@
   background:
     radial-gradient(
       circle at 85% 10%,
-      rgba(
-        184,
-        255,
-        0,
-        0.08
-      ),
+      rgba(184, 255, 0, 0.08),
       transparent 34%
     );
 
@@ -271,7 +204,7 @@
 
 
 /* =========================================================
-   CARD CORNER EFFECT
+   CARD CORNERS
 ========================================================= */
 
 .recognition-corner {
@@ -285,9 +218,6 @@
   pointer-events: none;
 }
 
-
-/* TOP RIGHT */
-
 .recognition-corner-top {
   top: -1px;
   right: -1px;
@@ -299,13 +229,9 @@
 
   filter:
     drop-shadow(
-      0 0 7px
-      rgba(184, 255, 0, 0.35)
+      0 0 7px rgba(184, 255, 0, 0.35)
     );
 }
-
-
-/* BOTTOM LEFT */
 
 .recognition-corner-bottom {
   bottom: -1px;
@@ -318,8 +244,7 @@
 
   filter:
     drop-shadow(
-      0 0 7px
-      rgba(184, 255, 0, 0.35)
+      0 0 7px rgba(184, 255, 0, 0.35)
     );
 }
 
@@ -344,12 +269,7 @@
   background:
     radial-gradient(
       circle,
-      rgba(
-        184,
-        255,
-        0,
-        0.10
-      ),
+      rgba(184, 255, 0, 0.1),
       transparent 68%
     );
 
@@ -369,9 +289,7 @@
   z-index: 2;
 
   display: flex;
-
   flex-direction: column;
-
   justify-content: space-between;
 
   width: 100%;
@@ -389,7 +307,6 @@
   display: flex;
 
   align-items: flex-start;
-
   justify-content: space-between;
 
   gap: 20px;
@@ -412,13 +329,7 @@
   color: #c7ff00;
 
   text-shadow:
-    0 0 25px
-    rgba(
-      184,
-      255,
-      0,
-      0.12
-    );
+    0 0 25px rgba(184, 255, 0, 0.12);
 }
 
 
@@ -435,12 +346,9 @@
 
   letter-spacing: 0.18em;
 
-  color: rgba(
-    255,
-    255,
-    255,
-    0.45
-  );
+  color: rgba(255, 255, 255, 0.45);
+
+  will-change: opacity;
 }
 
 
@@ -451,14 +359,6 @@
 .recognition-card-content {
   max-width: 95%;
 
-  /*
-   * GSAP fades this content when the row becomes part of
-   * the background stack. The milestone number stays visible.
-   */
-  will-change: opacity;
-}
-
-.recognition-year {
   will-change: opacity;
 }
 
@@ -482,12 +382,7 @@
 
   letter-spacing: -0.025em;
 
-  color: rgba(
-    255,
-    255,
-    255,
-    0.94
-  );
+  color: rgba(255, 255, 255, 0.94);
 }
 
 
@@ -502,12 +397,7 @@
 
   line-height: 1.5;
 
-  color: rgba(
-    255,
-    255,
-    255,
-    0.45
-  );
+  color: rgba(255, 255, 255, 0.45);
 }
 
 
@@ -524,26 +414,16 @@
 
   line-height: 1.7;
 
-  color: rgba(
-    255,
-    255,
-    255,
-    0.72
-  );
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .recognition-covered span {
-  color: rgba(
-    255,
-    255,
-    255,
-    0.38
-  );
+  color: rgba(255, 255, 255, 0.38);
 }
 
 
 /* =========================================================
-   DESKTOP LARGE
+   LARGE DESKTOP
 ========================================================= */
 
 @media (min-width: 1400px) {
@@ -571,7 +451,6 @@
 ========================================================= */
 
 @media (max-width: 900px) {
-
   .recognition-stage {
     padding-top: 100px;
   }
@@ -617,119 +496,156 @@
 ========================================================= */
 
 @media (max-width: 640px) {
-
   .recognition-stage {
     min-height: 100vh;
 
     padding-top: 100px;
     padding-bottom: 40px;
+
+    overflow: hidden;
   }
 
+
+  /* =======================================================
+     HEADING
+  ======================================================= */
+
   .recognition-heading {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 
   .recognition-heading h2 {
     margin-top: 14px;
 
+    max-width: 100%;
+
     font-size: clamp(
-      2.7rem,
+      42px,
       12vw,
-      4rem
+      70px
     );
 
     line-height: 0.95;
 
+    letter-spacing: -0.05em;
+
     white-space: normal;
   }
 
-  .recognition-card-stage {
+
+  /* =======================================================
+     HIDE DESKTOP ARCHITECTURE
+  ======================================================= */
+
+  .recognition-desktop-stage {
+    display: none;
+  }
+
+
+  /* =======================================================
+     MOBILE CARD STAGE
+  ======================================================= */
+
+  .recognition-mobile-stage {
+    display: block;
+
+    position: relative;
+
     width: calc(100% - 32px);
 
-    /*
-     * On desktop the rows are absolutely stacked inside a
-     * fixed-height stage — that's what makes the overlap
-     * effect work. On mobile the grid collapses to one card
-     * per line (below), so forcing the same fixed height here
-     * would clip everything to a single 390px window. Let the
-     * stage size to its actual content instead.
-     */
+    height: 420px;
 
-    height: auto;
+    margin: 45px auto 0;
 
-    margin-top: 45px;
+    overflow: visible;
+
+    isolation: isolate;
   }
 
-  /*
-   * ======================================================
-   * ROW — take it out of the desktop stacking system
-   * ======================================================
-   *
-   * The desktop version relies on .recognition-row being
-   * position: absolute so rows can overlap in the same
-   * physical area, with GSAP driving opacity/transform/blur
-   * as the user scrolls. That whole system doesn't translate
-   * to a single-column mobile layout — there's no spare
-   * horizontal room for a "stack", and pinning the section
-   * for a scroll-driven reveal just makes a long page feel
-   * stuck. So below 641px this reverts every row back into
-   * normal, always-visible document flow. Recognition()'s
-   * mobile matchMedia branch still adds a light scroll-in
-   * fade for polish, but the section is fully usable even if
-   * that JS never runs.
-   */
 
-  .recognition-row {
-    position: static;
+  /* =======================================================
+     MOBILE CARDS
+  ======================================================= */
+
+  .recognition-mobile-card {
+    position: absolute;
+
+    top: 0;
+    left: 0;
 
     width: 100%;
-    height: auto;
+    height: 420px;
 
-    opacity: 1;
+    margin: 0;
 
-    transform: none;
+    box-sizing: border-box;
 
-    filter: none;
+    pointer-events: none;
 
-    pointer-events: auto;
+    will-change:
+      transform,
+      opacity,
+      filter;
 
-    margin-bottom: 22px;
+    transform-origin: center center;
+
+    backface-visibility: hidden;
+
+    -webkit-backface-visibility: hidden;
   }
 
-  .recognition-row:last-child {
-    margin-bottom: 0;
+
+  /* =======================================================
+     MOBILE CARD INNER
+  ======================================================= */
+
+  .recognition-mobile-card
+    .recognition-card-inner {
+    padding: 26px;
   }
 
-  /*
-   * Keep the three-column concept on desktop,
-   * but use one card per row on mobile.
-   */
 
-  .recognition-grid {
-    grid-template-columns: 1fr;
+  /* =======================================================
+     MOBILE NUMBER
+  ======================================================= */
 
-    gap: 12px;
+  .recognition-mobile-card
+    .recognition-number {
+    font-size: 40px;
   }
 
-  .recognition-card {
-    height: 390px;
+
+  /* =======================================================
+     MOBILE TITLE
+  ======================================================= */
+
+  .recognition-mobile-card
+    .recognition-card-content h3 {
+    font-size: 1.1rem;
   }
 
-  .recognition-card-inner {
-    padding: 24px;
-  }
 
-  .recognition-number {
-    font-size: 46px;
-  }
+  /* =======================================================
+     MOBILE PROVIDER
+  ======================================================= */
 
-  .recognition-card-content h3 {
-    font-size: 1.05rem;
-  }
-
-  .recognition-provider,
-  .recognition-covered {
+  .recognition-mobile-card
+    .recognition-provider {
     font-size: 13px;
+  }
+
+
+  /* =======================================================
+     MOBILE COVERED
+  ======================================================= */
+
+  .recognition-mobile-card
+    .recognition-covered {
+    margin-top: 28px;
+
+    font-size: 13px;
+
+    line-height: 1.6;
   }
 }

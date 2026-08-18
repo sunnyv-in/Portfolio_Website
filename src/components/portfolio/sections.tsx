@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useLayoutEffect,} from "react";
+import { useEffect, useRef, useState, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
 import "./recognition.css";
 import ProjectGallery from "@/components/portfolio/project-gallery";
@@ -91,11 +91,8 @@ export function SiteHeader() {
         left: 0,
         right: 0,
         zIndex: 99999,
-        transform: isVisible
-          ? "translate3d(0, 0, 0)"
-          : "translate3d(0, -120%, 0)",
-        transition:
-          "transform 450ms cubic-bezier(0.16, 1, 0.3, 1)",
+        transform: isVisible ? "translate3d(0, 0, 0)" : "translate3d(0, -120%, 0)",
+        transition: "transform 450ms cubic-bezier(0.16, 1, 0.3, 1)",
         willChange: "transform",
         pointerEvents: isVisible ? "auto" : "none",
       }}
@@ -115,7 +112,6 @@ export function SiteHeader() {
           lg:px-14
         "
       >
-
         {/* =========================
             LEFT — LOGO
         ========================== */}
@@ -135,13 +131,11 @@ export function SiteHeader() {
             hover:opacity-70
           "
           style={{
-            fontFamily:
-              '"Instrument Serif", Georgia, serif',
+            fontFamily: '"Instrument Serif", Georgia, serif',
           }}
         >
           SV<span className="text-signal">.</span>
         </a>
-
 
         {/* =========================
             CENTER — NAV PILL
@@ -171,10 +165,8 @@ export function SiteHeader() {
             "
           >
             <ul className="flex items-center">
-
               {nav.map((item, index) => (
                 <li key={item.href}>
-
                   <a
                     href={item.href}
                     className={`
@@ -205,21 +197,17 @@ export function SiteHeader() {
                   >
                     {item.label}
                   </a>
-
                 </li>
               ))}
-
             </ul>
           </div>
         </nav>
-
 
         {/* =========================
             RIGHT — RESUME + STATUS
         ========================== */}
 
         <div className="flex items-center gap-5">
-
           <a
             href="/resume/Sunny-Verma-Resume.pdf"
             download
@@ -276,13 +264,9 @@ export function SiteHeader() {
               "
             />
 
-            <span className="hidden sm:inline">
-              Available
-            </span>
+            <span className="hidden sm:inline">Available</span>
           </a>
-
         </div>
-
       </div>
     </header>
   );
@@ -292,20 +276,28 @@ export function SiteHeader() {
   }
 
   return createPortal(
-  <>
-    {header}
+    <>
+      {header}
 
-    <BubbleMenu
-      logo={
-        <>
-          SV<span>.</span>
-        </>
-      }
-      menuAriaLabel="Toggle navigation"
-    />
-  </>,
-  document.body
-);
+      <BubbleMenu
+        logo={
+          <span
+            style={{
+              fontFamily: '"Instrument Serif", Georgia, serif',
+              fontSize: "28px",
+              lineHeight: 1,
+              color: "#f5f5f0",
+              letterSpacing: "-0.04em",
+            }}
+          >
+            SV<span style={{ color: "var(--signal)" }}>.</span>
+          </span>
+        }
+        menuAriaLabel="Toggle navigation"
+      />
+    </>,
+    document.body,
+  );
 }
 
 /* =========================================================
@@ -331,17 +323,14 @@ export function Hero() {
       "
     >
       <div className="wrap relative z-10">
-
         {/* TAGLINE */}
 
-        <p className="eyebrow rise">
-          {profile.tagline}
-        </p>
+        <p className="eyebrow rise">{profile.tagline}</p>
 
         {/* NAME */}
 
         <h1
-  className="
+          className="
     rise
     mt-3
     whitespace-nowrap
@@ -355,12 +344,12 @@ export function Hero() {
     md:text-[8vw]
     lg:text-[7.6vw]
   "
-  style={{
-    fontFamily: '"Instrument Serif", Georgia, serif',
-  }}
->
-  {profile.name}
-</h1>
+          style={{
+            fontFamily: '"Instrument Serif", Georgia, serif',
+          }}
+        >
+          {profile.name}
+        </h1>
 
         {/* DIVIDER */}
 
@@ -388,7 +377,6 @@ export function Hero() {
             md:gap-7
           "
         >
-
           {/* DESCRIPTION */}
 
           <div className="max-w-[680px]">
@@ -404,13 +392,9 @@ export function Hero() {
               "
             >
               AI/ML Developer
-              <span className="text-signal">
-                {" • "}
-              </span>
+              <span className="text-signal">{" • "}</span>
               Problem Solver
-              <span className="text-signal">
-                {" • "}
-              </span>
+              <span className="text-signal">{" • "}</span>
               Tech Enthusiast
             </h2>
 
@@ -442,7 +426,6 @@ export function Hero() {
               md:justify-end
             "
           >
-
             {/* VIEW MY WORK */}
 
             <a
@@ -550,14 +533,12 @@ export function Hero() {
               Get In Touch
               <span aria-hidden>↗</span>
             </a>
-
           </div>
         </div>
 
         {/* DYNAMIC STATS */}
 
         <Stats />
-
       </div>
     </section>
   );
@@ -612,11 +593,7 @@ export function Stats() {
             md:min-h-[125px]
             md:p-6
 
-            ${
-              index !== 0
-                ? "border-t border-white/[0.08] sm:border-l sm:border-t-0"
-                : ""
-            }
+            ${index !== 0 ? "border-t border-white/[0.08] sm:border-l sm:border-t-0" : ""}
           `}
         >
           <div
@@ -664,13 +641,8 @@ export function Stats() {
 
 export function Method() {
   return (
-    <section
-      id="method"
-      className="wrap py-24"
-    >
-      <p className="eyebrow">
-        How I build
-      </p>
+    <section id="method" className="wrap py-24">
+      <p className="eyebrow">How I build</p>
 
       <h2
         className="
@@ -751,10 +723,7 @@ export function Method() {
 
 export function Work() {
   return (
-    <section
-      id="work"
-      className="wrap py-24"
-    >
+    <section id="work" className="wrap py-24">
       <div
         className="
           flex
@@ -778,9 +747,7 @@ export function Work() {
           The work
         </h2>
 
-        <p className="eyebrow">
-          {projects.length} projects · AI, web and C
-        </p>
+        <p className="eyebrow">{projects.length} projects · AI, web and C</p>
       </div>
 
       <div className="mt-10">
@@ -834,13 +801,9 @@ export function Work() {
                       text-muted-foreground
                     "
                   >
-                    <span className="text-signal">
-                      —
-                    </span>
+                    <span className="text-signal">—</span>
 
-                    <span>
-                      {pt}
-                    </span>
+                    <span>{pt}</span>
                   </li>
                 ))}
               </ul>
@@ -857,12 +820,7 @@ export function Work() {
 ========================================================= */
 
 export function Marquee() {
-  const items = [
-    ...marqueeItems,
-    ...marqueeItems,
-    ...marqueeItems,
-    ...marqueeItems,
-  ];
+  const items = [...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems];
 
   return (
     <div
@@ -887,9 +845,7 @@ export function Marquee() {
           >
             {text}
 
-            <span className="text-signal">
-              {" · "}
-            </span>
+            <span className="text-signal">{" · "}</span>
           </span>
         ))}
       </div>
@@ -916,37 +872,34 @@ const RECOGNITION_MOBILE_QUERY = "(max-width: 640px)";
 
 export function Recognition() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const cardStageRef = useRef<HTMLDivElement | null>(null);
+  const desktopStageRef = useRef<HTMLDivElement | null>(null);
+  const mobileStageRef = useRef<HTMLDivElement | null>(null);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
-    const cardStage = cardStageRef.current;
+    const desktopStage = desktopStageRef.current;
+    const mobileStage = mobileStageRef.current;
 
-    if (!section || !cardStage) return;
-
-    const rows = gsap.utils.toArray<HTMLElement>(
-      ".recognition-row",
-      cardStage
-    );
-
-    if (!rows.length) return;
+    if (!section || !desktopStage || !mobileStage) return;
 
     const mm = gsap.matchMedia();
 
     /* ======================================================
        DESKTOP / TABLET
-       Pinned stacked-card animation.
+       Keep the existing 3-column row architecture.
     ====================================================== */
 
     mm.add(RECOGNITION_DESKTOP_QUERY, () => {
-      /*
-       * Keep the first row visible immediately.
-       * Other rows start hidden.
-       */
+      const rows = gsap.utils.toArray<HTMLElement>(
+        ".recognition-row",
+        desktopStage,
+      );
+
+      if (!rows.length) return;
 
       rows.forEach((row, index) => {
         const details = row.querySelectorAll<HTMLElement>(
-          ".recognition-card-content, .recognition-year"
+          ".recognition-card-content, .recognition-year",
         );
 
         if (index === 0) {
@@ -979,7 +932,7 @@ export function Recognition() {
         window.innerHeight *
         1.05;
 
-      const tl = gsap.timeline({
+      const timeline = gsap.timeline({
         defaults: {
           ease: "power2.out",
         },
@@ -988,14 +941,8 @@ export function Recognition() {
           trigger: section,
           start: "top top",
           end: () => `+=${revealDistance}`,
-
-          /*
-           * Keep the existing flow:
-           * the whole achievements section is pinned.
-           */
           pin: true,
           pinSpacing: true,
-
           scrub: 0.35,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -1005,53 +952,33 @@ export function Recognition() {
       rows.forEach((row, index) => {
         if (index === 0) return;
 
-        const position =
-          index === 1
-            ? 0
-            : "+=0.05";
-
-        /*
-         * Only the currently active row should show its
-         * certificate text.
-         *
-         * When the next row enters, the previous row keeps
-         * its number visible but its title/provider/covered
-         * text and year disappear.
-         */
         const previousRow = rows[index - 1];
 
         if (!previousRow) return;
 
+        const position = index === 1 ? 0 : "+=0.05";
+
         const previousDetails =
           previousRow.querySelectorAll<HTMLElement>(
-            ".recognition-card-content, .recognition-year"
+            ".recognition-card-content, .recognition-year",
           );
 
         const currentDetails =
           row.querySelectorAll<HTMLElement>(
-            ".recognition-card-content, .recognition-year"
+            ".recognition-card-content, .recognition-year",
           );
 
-        /*
-         * Hide previous row's text while the next row enters.
-         */
-        tl.to(
+        timeline.to(
           previousDetails,
           {
             opacity: 0,
             duration: 0.35,
             ease: "power2.out",
           },
-          position
+          position,
         );
 
-        /*
-         * Reveal the next row.
-         *
-         * Larger offset leaves a clean strip where only the
-         * milestone number of the previous row remains visible.
-         */
-        tl.to(
+        timeline.to(
           row,
           {
             y: index * 54,
@@ -1061,20 +988,17 @@ export function Recognition() {
             duration: 1,
             ease: "power2.out",
           },
-          position
+          position,
         );
 
-        /*
-         * Make sure the newly active row's text is visible.
-         */
-        tl.to(
+        timeline.to(
           currentDetails,
           {
             opacity: 1,
             duration: 0.25,
             ease: "power2.out",
           },
-          position
+          position,
         );
       });
 
@@ -1084,10 +1008,206 @@ export function Recognition() {
             clearProps: "all",
           });
 
-          const details = row.querySelectorAll<HTMLElement>(
-            ".recognition-card-content, .recognition-year"
-          );
+          const details =
+            row.querySelectorAll<HTMLElement>(
+              ".recognition-card-content, .recognition-year",
+            );
 
+          gsap.set(details, {
+            clearProps: "all",
+          });
+        });
+
+        timeline.kill();
+      };
+    });
+
+    /* ======================================================
+       MOBILE
+       Flat list of all 7 individual certificates.
+       No rows. No display: contents.
+    ====================================================== */
+
+    mm.add(RECOGNITION_MOBILE_QUERY, () => {
+      const cards = gsap.utils.toArray<HTMLElement>(
+        ".recognition-mobile-card",
+        mobileStage,
+      );
+
+      if (!cards.length) return;
+
+      const cardDetails = cards.map((card) =>
+  Array.from(
+    card.querySelectorAll<HTMLElement>(
+      ".recognition-card-content, .recognition-year",
+    ),
+  ),
+);
+
+      /*
+       * Every card occupies the same visual area.
+       * The CSS already makes these cards absolute.
+       */
+      gsap.set(cards, {
+        opacity: 0,
+        y: 55,
+        scale: 0.94,
+        filter: "blur(10px)",
+        transformOrigin: "center center",
+        force3D: true,
+      });
+
+      /*
+       * Stack order:
+       * card 01 is initially on top.
+       * As cards are revealed, the newer card receives
+       * the highest z-index.
+       */
+      cards.forEach((card, index) => {
+  const details = cardDetails[index];
+
+  gsap.set(card, {
+    zIndex: 20 + index,
+  });
+
+  if (details) {
+    gsap.set(details, {
+      opacity: 0,
+    });
+  }
+});
+
+/*
+ * First certificate.
+ */
+const firstCard = cards[0];
+const firstDetails = cardDetails[0];
+
+if (!firstCard || !firstDetails) {
+  return;
+}
+
+gsap.set(firstCard, {
+  opacity: 1,
+  y: 0,
+  scale: 1,
+  filter: "blur(0px)",
+});
+
+gsap.set(firstDetails, {
+  opacity: 1,
+});
+
+      /*
+       * One scroll step per certificate.
+       *
+       * Using labels keeps each certificate transition
+       * independent instead of chaining the cards with
+       * ambiguous ">" positions.
+       */
+      const timeline = gsap.timeline({
+        defaults: {
+          ease: "power2.out",
+        },
+
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () =>
+            `+=${Math.max(cards.length - 1, 1) * window.innerHeight * 0.72}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.45,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      for (let index = 1; index < cards.length; index++) {
+        const previousCard = cards[index - 1];
+        const currentCard = cards[index];
+
+        const previousDetails = cardDetails[index - 1];
+        const currentDetails = cardDetails[index];
+
+        if (
+          !previousCard ||
+          !currentCard ||
+          !previousDetails ||
+          !currentDetails
+        ) {
+          continue;
+        }
+
+        const label = `certificate-${index}`;
+
+        timeline.addLabel(label);
+
+        /*
+         * Previous card moves backward into the stack.
+         * Its number remains visible, but its certificate
+         * details disappear.
+         */
+        timeline.to(
+          previousDetails,
+          {
+            opacity: 0,
+            duration: 0.3,
+          },
+          label,
+        );
+
+        timeline.to(
+          previousCard,
+          {
+            y: -22,
+            scale: 0.92,
+            opacity: 0.55,
+            filter: "blur(4px)",
+            duration: 0.75,
+          },
+          label,
+        );
+
+        /*
+         * Current card comes forward.
+         */
+        timeline.to(
+          currentCard,
+          {
+            opacity: 1,
+            y: index * 10,
+            scale: 1,
+            filter: "blur(0px)",
+            duration: 0.75,
+          },
+          label,
+        );
+
+        /*
+         * Current certificate details appear slightly after
+         * the card itself.
+         */
+        timeline.to(
+          currentDetails,
+          {
+            opacity: 1,
+            duration: 0.3,
+          },
+          `${label}+=0.42`,
+        );
+      }
+
+      return () => {
+        timeline.kill();
+
+        cards.forEach((card) => {
+          gsap.set(card, {
+            clearProps: "all",
+          });
+        });
+
+        cardDetails.forEach((details) => {
           gsap.set(details, {
             clearProps: "all",
           });
@@ -1096,45 +1216,9 @@ export function Recognition() {
     });
 
     /* ======================================================
-       MOBILE
-       Normal document flow — no pinning.
+       REFRESH AFTER FONTS / PAGE LAYOUT
     ====================================================== */
 
-    mm.add(RECOGNITION_MOBILE_QUERY, () => {
-      rows.forEach((row) => {
-        gsap.fromTo(
-          row,
-          {
-            opacity: 0,
-            y: 24,
-          },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: "power2.out",
-
-            scrollTrigger: {
-              trigger: row,
-              start: "top 90%",
-              toggleActions: "play none none reverse",
-            },
-          }
-        );
-      });
-
-      return () => {
-        rows.forEach((row) => {
-          gsap.set(row, {
-            clearProps: "all",
-          });
-        });
-      };
-    });
-
-    /*
-     * Recalculate after fonts/layout settle.
-     */
     const refresh = () => {
       ScrollTrigger.refresh();
     };
@@ -1151,12 +1235,14 @@ export function Recognition() {
 
     window.addEventListener("load", refresh);
 
-    /*
-     * Preserve the direct #achievements navigation fix.
-     */
+    /* ======================================================
+       DIRECT #achievements NAVIGATION FIX
+    ====================================================== */
+
     if (window.location.hash === "#achievements") {
       requestAnimationFrame(() => {
         ScrollTrigger.refresh();
+
         section.scrollIntoView({
           block: "start",
         });
@@ -1167,24 +1253,21 @@ export function Recognition() {
 
     return () => {
       fontsCancelled = true;
+
       window.removeEventListener("load", refresh);
+
       mm.revert();
     };
   }, []);
 
   /*
-   * Split certifications into groups of three.
+   * Desktop only:
+   * Keep the existing 3-column grouping.
    */
-  const rows: typeof certifications[] = [];
+  const rows: (typeof certifications)[] = [];
 
-  for (
-    let i = 0;
-    i < certifications.length;
-    i += 3
-  ) {
-    rows.push(
-      certifications.slice(i, i + 3)
-    );
+  for (let i = 0; i < certifications.length; i += 3) {
+    rows.push(certifications.slice(i, i + 3));
   }
 
   return (
@@ -1194,7 +1277,6 @@ export function Recognition() {
       className="recognition-section"
     >
       <div className="recognition-stage">
-
         {/* ==================================================
             HEADING
         ================================================== */}
@@ -1204,18 +1286,17 @@ export function Recognition() {
             ACHIEVEMENTS & CERTIFICATIONS
           </p>
 
-          <h2>
-            Milestones that matter.
-          </h2>
+          <h2>Milestones that matter.</h2>
         </div>
 
         {/* ==================================================
-            CARD STACKING AREA
+            DESKTOP
+            3-column rows
         ================================================== */}
 
         <div
-          ref={cardStageRef}
-          className="recognition-card-stage"
+          ref={desktopStageRef}
+          className="recognition-card-stage recognition-desktop-stage"
         >
           {rows.map((row, rowIndex) => (
             <div
@@ -1232,9 +1313,7 @@ export function Recognition() {
               <div className="recognition-grid">
                 {row.map((cert, cardIndex) => {
                   const number =
-                    rowIndex * 3 +
-                    cardIndex +
-                    1;
+                    rowIndex * 3 + cardIndex + 1;
 
                   return (
                     <article
@@ -1258,13 +1337,9 @@ export function Recognition() {
                       <span className="recognition-glow" />
 
                       <div className="recognition-card-inner">
-
                         <div className="recognition-card-top">
                           <span className="recognition-number">
-                            {String(number).padStart(
-                              2,
-                              "0"
-                            )}
+                            {String(number).padStart(2, "0")}
                           </span>
 
                           <span className="recognition-year">
@@ -1273,22 +1348,17 @@ export function Recognition() {
                         </div>
 
                         <div className="recognition-card-content">
-                          <h3>
-                            {cert.event}
-                          </h3>
+                          <h3>{cert.event}</h3>
 
                           <p className="recognition-provider">
                             {cert.where}
                           </p>
 
                           <p className="recognition-covered">
-                            <span>
-                              Covered:
-                            </span>{" "}
+                            <span>Covered:</span>{" "}
                             {cert.built}
                           </p>
                         </div>
-
                       </div>
                     </article>
                   );
@@ -1296,6 +1366,68 @@ export function Recognition() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* ==================================================
+            MOBILE
+            Flat list — ALL certificates individually
+        ================================================== */}
+
+        <div
+          ref={mobileStageRef}
+          className="recognition-mobile-stage"
+        >
+          {certifications.map((cert, index) => {
+            const number = index + 1;
+
+            return (
+              <article
+                key={`recognition-mobile-${cert.event}-${number}`}
+                className="recognition-card recognition-mobile-card"
+              >
+                <span
+                  className="
+                    recognition-corner
+                    recognition-corner-top
+                  "
+                />
+
+                <span
+                  className="
+                    recognition-corner
+                    recognition-corner-bottom
+                  "
+                />
+
+                <span className="recognition-glow" />
+
+                <div className="recognition-card-inner">
+                  <div className="recognition-card-top">
+                    <span className="recognition-number">
+                      {String(number).padStart(2, "0")}
+                    </span>
+
+                    <span className="recognition-year">
+                      {cert.date}
+                    </span>
+                  </div>
+
+                  <div className="recognition-card-content">
+                    <h3>{cert.event}</h3>
+
+                    <p className="recognition-provider">
+                      {cert.where}
+                    </p>
+
+                    <p className="recognition-covered">
+                      <span>Covered:</span>{" "}
+                      {cert.built}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -1339,9 +1471,7 @@ export function About() {
         {/* LEFT — INTRO */}
 
         <div>
-          <p className="eyebrow">
-            About Me
-          </p>
+          <p className="eyebrow">About Me</p>
 
           <h2
             className="
@@ -1356,14 +1486,10 @@ export function About() {
               lg:text-6xl
             "
             style={{
-              fontFamily:
-                '"Instrument Serif", Georgia, serif',
+              fontFamily: '"Instrument Serif", Georgia, serif',
             }}
           >
-            The person behind the{" "}
-            <span className="text-signal">
-              projects.
-            </span>
+            The person behind the <span className="text-signal">projects.</span>
           </h2>
         </div>
 
@@ -1384,9 +1510,8 @@ export function About() {
               md:text-2xl
             "
           >
-            I'm Sunny Verma, a B.Tech CS-AIML
-            student from Delhi who enjoys building
-            things I can call my own.
+            I'm Sunny Verma, a B.Tech CS-AIML student from Delhi who enjoys building things I can
+            call my own.
           </p>
 
           <p
@@ -1400,12 +1525,9 @@ export function About() {
               md:text-lg
             "
           >
-            I don't remember exactly when I became
-            interested in programming. What I do know
-            is that I enjoy taking an idea, figuring
-            out what I need to learn, dealing with the
-            problems along the way, and eventually
-            turning it into something real.
+            I don't remember exactly when I became interested in programming. What I do know is that
+            I enjoy taking an idea, figuring out what I need to learn, dealing with the problems
+            along the way, and eventually turning it into something real.
           </p>
         </div>
       </div>
@@ -1425,9 +1547,7 @@ export function About() {
         "
       >
         <div>
-          <p className="eyebrow">
-            Beyond Technology
-          </p>
+          <p className="eyebrow">Beyond Technology</p>
 
           <h3
             className="
@@ -1456,9 +1576,8 @@ export function About() {
               md:text-xl
             "
           >
-            When I'm away from code, I enjoy going
-            out, playing games, watching anime,
-            reading manga and listening to music.
+            When I'm away from code, I enjoy going out, playing games, watching anime, reading manga
+            and listening to music.
           </p>
 
           <div
@@ -1469,13 +1588,7 @@ export function About() {
               gap-2
             "
           >
-            {[
-              "🎮 Games",
-              "🎌 Anime",
-              "📖 Manga",
-              "🎵 Music",
-              "🌆 Outing",
-            ].map((interest) => (
+            {["🎮 Games", "🎌 Anime", "📖 Manga", "🎵 Music", "🌆 Outing"].map((interest) => (
               <span
                 key={interest}
                 className="
@@ -1512,9 +1625,7 @@ export function About() {
         {/* LEFT */}
 
         <div>
-          <p className="eyebrow">
-            How I Learn
-          </p>
+          <p className="eyebrow">How I Learn</p>
 
           <h3
             className="
@@ -1546,9 +1657,8 @@ export function About() {
               md:text-2xl
             "
           >
-            Every project brings a different
-            challenge, and those challenges are
-            where I learn the most.
+            Every project brings a different challenge, and those challenges are where I learn the
+            most.
           </p>
 
           <p
@@ -1562,10 +1672,8 @@ export function About() {
               md:text-lg
             "
           >
-            Whether something works on the first
-            attempt or completely breaks, I enjoy
-            figuring out why, learning from the
-            problem and making it work.
+            Whether something works on the first attempt or completely breaks, I enjoy figuring out
+            why, learning from the problem and making it work.
           </p>
 
           {/* LEARNING PROCESS */}
@@ -1614,15 +1722,9 @@ export function About() {
                   {number}
                 </span>
 
-                <span>
-                  {label}
-                </span>
+                <span>{label}</span>
 
-                {index < array.length - 1 && (
-                  <span className="text-signal">
-                    →
-                  </span>
-                )}
+                {index < array.length - 1 && <span className="text-signal">→</span>}
               </div>
             ))}
           </div>
@@ -1663,9 +1765,7 @@ export function About() {
               lg:p-10
             "
           >
-            <p className="eyebrow">
-              Why CS + AI/ML?
-            </p>
+            <p className="eyebrow">Why CS + AI/ML?</p>
 
             <h3
               className="
@@ -1679,10 +1779,7 @@ export function About() {
                 md:text-4xl
               "
             >
-              Technology with{" "}
-              <span className="text-signal">
-                real-world reach.
-              </span>
+              Technology with <span className="text-signal">real-world reach.</span>
             </h3>
           </div>
 
@@ -1699,11 +1796,8 @@ export function About() {
                 md:text-xl
               "
             >
-              I chose Computer Science with AI & ML
-              because I wanted to study a field that
-              is still evolving and has the potential
-              to solve problems far beyond traditional
-              software.
+              I chose Computer Science with AI & ML because I wanted to study a field that is still
+              evolving and has the potential to solve problems far beyond traditional software.
             </p>
 
             <p
@@ -1716,11 +1810,8 @@ export function About() {
                 md:text-lg
               "
             >
-              From agriculture and manufacturing to
-              healthcare, I like the idea that what I
-              learn can eventually be applied to
-              problems that actually exist outside a
-              screen.
+              From agriculture and manufacturing to healthcare, I like the idea that what I learn
+              can eventually be applied to problems that actually exist outside a screen.
             </p>
 
             {/* AREAS */}
@@ -1738,12 +1829,7 @@ export function About() {
                 lg:grid-cols-4
               "
             >
-              {[
-                "Agriculture",
-                "Healthcare",
-                "Manufacturing",
-                "Technology",
-              ].map((area) => (
+              {["Agriculture", "Healthcare", "Manufacturing", "Technology"].map((area) => (
                 <div
                   key={area}
                   className="
@@ -1788,9 +1874,7 @@ export function About() {
         {/* LEFT */}
 
         <div>
-          <p className="eyebrow">
-            What I'm Building
-          </p>
+          <p className="eyebrow">What I'm Building</p>
 
           <h3
             className="
@@ -1808,10 +1892,7 @@ export function About() {
             <br />
             interesting when
             <br />
-            they become{" "}
-            <span className="text-signal">
-              real.
-            </span>
+            they become <span className="text-signal">real.</span>
           </h3>
         </div>
 
@@ -1828,8 +1909,7 @@ export function About() {
               md:text-2xl
             "
           >
-            My projects are where I put my learning
-            into practice.
+            My projects are where I put my learning into practice.
           </p>
 
           <p
@@ -1842,10 +1922,8 @@ export function About() {
               md:text-lg
             "
           >
-            I like taking an idea, learning whatever
-            I need, dealing with the problems along
-            the way and eventually having something I
-            can look at and say:
+            I like taking an idea, learning whatever I need, dealing with the problems along the way
+            and eventually having something I can look at and say:
           </p>
 
           <div
@@ -1896,9 +1974,7 @@ export function About() {
           {/* LEFT */}
 
           <div>
-            <p className="eyebrow">
-              Where I'm Going
-            </p>
+            <p className="eyebrow">Where I'm Going</p>
 
             <h3
               className="
@@ -1930,10 +2006,8 @@ export function About() {
                 md:text-2xl
               "
             >
-              Over the next few years, I want to grow
-              into an AI/ML engineer capable of using
-              technology to solve meaningful
-              real-world problems.
+              Over the next few years, I want to grow into an AI/ML engineer capable of using
+              technology to solve meaningful real-world problems.
             </p>
 
             <div
@@ -1944,11 +2018,7 @@ export function About() {
                 gap-2
               "
             >
-              {[
-                "AI / ML Engineer",
-                "Real-world Problems",
-                "Useful Technology",
-              ].map((goal) => (
+              {["AI / ML Engineer", "Real-world Problems", "Useful Technology"].map((goal) => (
                 <span
                   key={goal}
                   className="
@@ -1985,13 +2055,9 @@ export function About() {
             pb-5
           "
         >
-          <p className="eyebrow">
-            Education
-          </p>
+          <p className="eyebrow">Education</p>
 
-          <p className="eyebrow">
-            My path so far
-          </p>
+          <p className="eyebrow">My path so far</p>
         </div>
 
         <ul>
@@ -2068,7 +2134,6 @@ export function About() {
   );
 }
 
-
 /* =========================================================
    CONTACT
 ========================================================= */
@@ -2104,9 +2169,7 @@ export function SiteFooter() {
           text-muted-foreground
         "
       >
-        <span>
-          {profile.name}
-        </span>
+        <span>{profile.name}</span>
 
         <span>
           © {new Date().getFullYear()} · {profile.location}

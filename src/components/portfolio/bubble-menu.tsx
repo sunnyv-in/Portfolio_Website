@@ -1,8 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import "./bubble-menu.css";
 
@@ -17,49 +13,67 @@ type BubbleMenuProps = {
   menuAriaLabel?: string;
 };
 
-const DEFAULT_ITEMS: BubbleMenuItem[] = [
+const DEFAULT_ITEMS = [
   {
-    label: "Work",
+    label: "work",
     href: "#work",
     ariaLabel: "Work",
+    rotation: -4,
+    hoverStyles: {
+      bgColor: "#b8ff00",
+      textColor: "#050505",
+    },
   },
   {
-    label: "Skills",
+    label: "skills",
     href: "#skills",
     ariaLabel: "Skills",
+    rotation: 3,
+    hoverStyles: {
+      bgColor: "#b8ff00",
+      textColor: "#050505",
+    },
   },
   {
-    label: "About",
+    label: "about",
     href: "#about",
     ariaLabel: "About",
+    rotation: -3,
+    hoverStyles: {
+      bgColor: "#b8ff00",
+      textColor: "#050505",
+    },
   },
   {
-    label: "Achievements",
+    label: "achievements",
     href: "#achievements",
     ariaLabel: "Achievements",
+    rotation: 3,
+    hoverStyles: {
+      bgColor: "#b8ff00",
+      textColor: "#050505",
+    },
   },
   {
-    label: "Contact",
+    label: "contact",
     href: "#contact",
     ariaLabel: "Contact",
+    rotation: -4,
+    hoverStyles: {
+      bgColor: "#b8ff00",
+      textColor: "#050505",
+    },
   },
 ];
 
-export default function BubbleMenu({
-  logo,
-  menuAriaLabel = "Toggle navigation",
-}: BubbleMenuProps) {
-  const [isMenuOpen, setIsMenuOpen] =
-    useState(false);
+export default function BubbleMenu({ logo, menuAriaLabel = "Toggle navigation" }: BubbleMenuProps) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const overlayRef =
-    useRef<HTMLDivElement | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
 
-  const bubblesRef =
-    useRef<HTMLAnchorElement[]>([]);
+  const bubblesRef = useRef<HTMLAnchorElement[]>([]);
 
-  const labelsRef =
-    useRef<HTMLSpanElement[]>([]);
+  const labelsRef = useRef<HTMLSpanElement[]>([]);
 
   const items = DEFAULT_ITEMS;
 
@@ -76,11 +90,9 @@ export default function BubbleMenu({
   useEffect(() => {
     const overlay = overlayRef.current;
 
-    const bubbles =
-      bubblesRef.current.filter(Boolean);
+    const bubbles = bubblesRef.current.filter(Boolean);
 
-    const labels =
-      labelsRef.current.filter(Boolean);
+    const labels = labelsRef.current.filter(Boolean);
 
     if (!overlay || !bubbles.length) return;
 
@@ -90,10 +102,7 @@ export default function BubbleMenu({
         autoAlpha: 1,
       });
 
-      gsap.killTweensOf([
-        ...bubbles,
-        ...labels,
-      ]);
+      gsap.killTweensOf([...bubbles, ...labels]);
 
       gsap.set(bubbles, {
         scale: 0,
@@ -129,15 +138,12 @@ export default function BubbleMenu({
               duration: 0.35,
               ease: "power3.out",
             },
-            "-=0.35"
+            "-=0.35",
           );
         }
       });
     } else {
-      gsap.killTweensOf([
-        ...bubbles,
-        ...labels,
-      ]);
+      gsap.killTweensOf([...bubbles, ...labels]);
 
       gsap.to(labels, {
         y: 20,
@@ -179,24 +185,15 @@ export default function BubbleMenu({
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.key === "Escape" &&
-        isMenuOpen
-      ) {
+      if (event.key === "Escape" && isMenuOpen) {
         setIsMenuOpen(false);
       }
     };
 
-    window.addEventListener(
-      "keydown",
-      handleKeyDown
-    );
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      window.removeEventListener(
-        "keydown",
-        handleKeyDown
-      );
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isMenuOpen]);
 
@@ -224,17 +221,10 @@ export default function BubbleMenu({
           MOBILE HEADER
       ================================================== */}
 
-      <nav
-        className="bubble-menu"
-        aria-label="Mobile navigation"
-      >
+      <nav className="bubble-menu" aria-label="Mobile navigation">
         {/* LOGO */}
 
-        <a
-          href="#top"
-          className="bubble-logo-button"
-          aria-label="Sunny Verma home"
-        >
+        <a href="#top" className="bubble-logo-button" aria-label="Sunny Verma home">
           {logo ?? (
             <>
               SV
@@ -247,9 +237,7 @@ export default function BubbleMenu({
 
         <button
           type="button"
-          className={`bubble-toggle ${
-            isMenuOpen ? "open" : ""
-          }`}
+          className={`bubble-toggle ${isMenuOpen ? "open" : ""}`}
           onClick={handleToggle}
           aria-label={menuAriaLabel}
           aria-expanded={isMenuOpen}
@@ -263,19 +251,12 @@ export default function BubbleMenu({
           MOBILE MENU
       ================================================== */}
 
-      <div
-        ref={overlayRef}
-        className="bubble-menu-overlay"
-        aria-hidden={!isMenuOpen}
-      >
+      <div ref={overlayRef} className="bubble-menu-overlay" aria-hidden={!isMenuOpen}>
         <div className="bubble-menu-backdrop" />
 
         <ul className="bubble-menu-list">
           {items.map((item, index) => (
-            <li
-              key={item.href}
-              className="bubble-menu-item"
-            >
+            <li key={item.href} className="bubble-menu-item">
               <a
                 href={item.href}
                 className="bubble-menu-link"
@@ -283,28 +264,21 @@ export default function BubbleMenu({
                 onClick={handleLinkClick}
                 ref={(element) => {
                   if (element) {
-                    bubblesRef.current[index] =
-                      element;
+                    bubblesRef.current[index] = element;
                   }
                 }}
               >
                 <span
                   ref={(element) => {
                     if (element) {
-                      labelsRef.current[index] =
-                        element;
+                      labelsRef.current[index] = element;
                     }
                   }}
                 >
                   {item.label}
                 </span>
 
-                <small>
-                  {String(index + 1).padStart(
-                    2,
-                    "0"
-                  )}
-                </small>
+                <small>{String(index + 1).padStart(2, "0")}</small>
               </a>
             </li>
           ))}
@@ -313,9 +287,7 @@ export default function BubbleMenu({
         <div className="bubble-menu-footer">
           <span>Sunny Verma</span>
 
-          <span>
-            AI / ML · Developer
-          </span>
+          <span>AI / ML · Developer</span>
         </div>
       </div>
     </>

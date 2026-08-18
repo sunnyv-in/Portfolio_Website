@@ -32,7 +32,6 @@ export const profile = {
   ],
 };
 
-
 /* =========================================================
    PROJECTS
 ========================================================= */
@@ -77,8 +76,7 @@ export const projects = [
     role: "Developer",
     tech: ["C", "Functions", "Mathematics"],
     projectUrl: "",
-    githubUrl:
-      "https://github.com/sunnyv-in/Scientific_Calculators_in_C",
+    githubUrl: "https://github.com/sunnyv-in/Scientific_Calculators_in_C",
   },
 
   {
@@ -152,7 +150,6 @@ export const projects = [
   },
 ];
 
-
 /* =========================================================
    PROJECT DETAILS
 ========================================================= */
@@ -177,7 +174,6 @@ export const projectDetails = [
     ],
   },
 ];
-
 
 /* =========================================================
    CERTIFICATIONS
@@ -261,13 +257,11 @@ export const stats = [
   },
 ];
 
-
 /* =========================================================
    WORK SECTION
 ========================================================= */
 
 export const workEyebrow = `${projects.length} projects · AI, web and C`;
-
 
 /* =========================================================
    METHOD
@@ -310,7 +304,6 @@ export const method = [
   },
 ];
 
-
 /* =========================================================
    SKILLS
 ========================================================= */
@@ -329,42 +322,22 @@ export const skillGroups = [
 
   {
     title: "Languages",
-    items: [
-      "Python",
-      "C",
-      "JavaScript",
-      "HTML",
-      "CSS",
-      "SQL",
-    ],
+    items: ["Python", "C", "JavaScript", "HTML", "CSS", "SQL"],
   },
 
   {
     title: "Backend & Data",
-    items: [
-      "Flask",
-      "REST APIs",
-      "SQLAlchemy",
-      "SQL databases",
-      "Git & GitHub",
-    ],
+    items: ["Flask", "REST APIs", "SQLAlchemy", "SQL databases", "Git & GitHub"],
   },
 
   {
     title: "Problem Solving",
-    items: [
-      "Problem solving",
-      "Research",
-      "Debugging",
-      "Project development",
-    ],
+    items: ["Problem solving", "Research", "Debugging", "Project development"],
   },
 ];
 
-
 export const stackIntro =
   "Python and Flask behind, HTML/CSS/JavaScript in front, SQL underneath. On the AI side I integrate and orchestrate models — OCR, vision and Gemini — rather than train them.";
-
 
 /* =========================================================
    MARQUEE
@@ -376,7 +349,6 @@ export const marqueeItems = [
   "Delhi, India",
   "Open to opportunities",
 ];
-
 
 /* =========================================================
    EDUCATION
@@ -402,14 +374,12 @@ export const timeline = [
   },
 ];
 
-
 /* =========================================================
    ABOUT
 ========================================================= */
 
 export const aboutText =
   "B.Tech CS-AIML student from Delhi focused on building practical AI-powered and web-based applications. I enjoy turning ideas into working software using Python, Flask, computer vision and modern web technologies.";
-
 
 /* =========================================================
    WHAT I WORK ON
@@ -420,7 +390,6 @@ export const services = [
   "Flask APIs & web applications",
   "Full-stack web projects",
 ];
-
 
 /* =========================================================
    INTERESTS
