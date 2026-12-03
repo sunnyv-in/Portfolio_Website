@@ -46,7 +46,7 @@ export function FolderWorkspace() {
     <Decorations area="workspace"/>
     <div className="fw-bar"><span className="fw-dots" aria-hidden="true"><i/><i/><i/></span><strong>Portfolio / Files</strong><span>04 folders</span></div>
     <div className="fw-body" id="about">
-      <div className="fw-heading"><h2>Explore my work.</h2><p>Open a folder to discover what's inside.</p></div>
+      <div className="fw-heading"><h2>Explore my work.</h2><p>Explore my AI and machine learning projects, including MediLens, a computer vision and OCR application, and BEST CONTROL, a web development project. Open a folder for my technical skills, education and certifications.</p></div>
       <div className="fw-grid">{folders.map(f=><button key={f.id} type="button" className={`fw-folder fw-${f.color}`} aria-expanded={active===f.id} aria-controls="fw-contents" onClick={(event)=>{origin.current=event.currentTarget;setActive(active===f.id?null:f.id)}}>
         <span className="fw-tab"/><span className="fw-papers" aria-hidden="true"><i/><i/><i/></span>
         <span className="fw-face"><span className="fw-icon"><f.icon size={30}/></span><span className="fw-count">{f.count}</span><strong>{f.title}</strong><ArrowUpRight className="fw-arrow" size={20}/></span>
