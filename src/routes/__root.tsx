@@ -7,11 +7,9 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { CustomCursor } from "@/components/portfolio/custom-cursor";
-import { ScrollToTop } from "@/components/portfolio/scroll-to-top";
 
 function NotFoundComponent() {
   return (
@@ -171,45 +169,6 @@ function RootShell({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
 
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-      (function () {
-        if ("scrollRestoration" in history) {
-          history.scrollRestoration = "manual";
-        }
-
-        function forceTop() {
-          window.scrollTo(0, 0);
-          document.documentElement.scrollTop = 0;
-
-          if (document.body) {
-            document.body.scrollTop = 0;
-          }
-        }
-
-        function resetAfterLoad() {
-          forceTop();
-
-          setTimeout(forceTop, 0);
-          setTimeout(forceTop, 50);
-          setTimeout(forceTop, 150);
-          setTimeout(forceTop, 300);
-          setTimeout(forceTop, 500);
-        }
-
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", resetAfterLoad);
-        } else {
-          resetAfterLoad();
-        }
-
-        window.addEventListener("load", resetAfterLoad);
-        window.addEventListener("pageshow", resetAfterLoad);
-      })();
-    `,
-          }}
-        />
       </head>
 
       <body>
@@ -221,14 +180,5 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
-  return (
-    <>
-      <CustomCursor />
-      <ScrollToTop />
-
-      <Outlet />
-    </>
-  );
+  return <Outlet />;
 }
