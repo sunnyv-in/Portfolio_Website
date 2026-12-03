@@ -61,7 +61,7 @@ function Index() {
       <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       <a className="nb-resume" href="/resume.pdf" target="_blank" rel="noreferrer">Résumé ↗</a>
     </header>
-    <main id="main" className="nb-main"><div className="nb-doodles" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
+    <main id="main" className="nb-main"><div className="nb-doodles" aria-hidden="true">{Array.from({length:24},(_,i)=><i key={i}/>)}</div>
       <section className="nb-hero nb-hero-final" aria-label="Introduction">
         <div className="nb-panel nb-intro">
           <p className="nb-kicker">PORTFOLIO / DELHI, INDIA</p><span className="nb-hero-star" aria-hidden="true">✳</span>
@@ -71,10 +71,10 @@ function Index() {
           <div className="nb-actions"><a className="nb-button nb-primary" href="#work">Explore work ↘</a><a className="nb-button" href="#contact">Get in touch ↗</a></div>
         </div>
         <HeroPortrait />
-        <div className="nb-hero-stats"><div className="nb-avatar-sticker" aria-hidden="true"/>
-          <a href="#work" className="nb-stat nb-stat-mint"><strong>{String(projects.length).padStart(2,"0")}</strong><span>Projects</span><span aria-hidden="true">↗</span></a>
-          <a href="#work" className="nb-stat nb-stat-pink"><strong>{String(certifications.length).padStart(2,"0")}</strong><span>Credentials</span><span aria-hidden="true">✳</span></a>
-          <div className="nb-stat nb-stat-location">⌖ Delhi, India</div>
+        <div className="nb-hero-stats">
+          <a href="#work" className="nb-stat nb-stat-mint"><span className="nb-avatar-sticker" aria-hidden="true"/><strong>{String(projects.length).padStart(2,"0")}</strong><span>Projects</span><span className="nb-stat-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M3 6h7l2 3h9v11H3z"/><path d="M3 9h9"/></svg></span></a>
+          <a href="#work" className="nb-stat nb-stat-pink"><strong>{String(certifications.length).padStart(2,"0")}</strong><span>Credentials</span><span className="nb-stat-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8 14-3 8 5-2 2 2 2-2 5 2-3-8"/></svg></span></a>
+          <div className="nb-stat nb-stat-location"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Delhi, India</div>
         </div>
       </section>
       <FolderWorkspace />
