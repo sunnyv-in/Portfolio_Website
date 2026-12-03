@@ -9,7 +9,7 @@ export function Decorations({area}:{area:"hero"|"workspace"|"contact"}) {
 export function HeroPortrait() {
   const [loaded,setLoaded] = useState(false);
   useEffect(()=>{const image = new Image(); image.onload=()=>setLoaded(true); image.src="/portrait.webp";},[]);
-  return <div className="fw-portrait"><div className="fw-circle"/>{loaded && <img src="/portrait.webp" alt="Sunny Verma"/>} {!loaded && <span className="fw-monogram" aria-hidden="true">SV.</span>}<svg className="fw-spark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M51 8 47 92M9 45 92 54M18 15 80 84M18 83 82 17" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round"/></svg></div>;
+  return <div className="fw-portrait"><svg className="fw-circle" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#b9a5f4"/></svg>{loaded && <img src="/portrait.webp" alt="Sunny Verma"/>} {!loaded && <span className="fw-monogram" aria-hidden="true">SV.</span>}<svg className="fw-spark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M51 8 47 92M9 45 92 54M18 15 80 84M18 83 82 17" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round"/></svg></div>;
 }
 
 const folders = [
