@@ -1,10 +1,11 @@
-import { useState, useRef, useLayoutEffect } from "react";
+import { useState, useRef, useLayoutEffect, useEffect } from "react";
 import { BookOpen, Code2, Folder, Award, FileText, ArrowUpRight, X } from "lucide-react";
 import { projects, projectDetails, certifications, skillGroups, timeline, aboutText } from "@/data/portfolio";
 
 export function HeroPortrait() {
-  const [missing,setMissing] = useState(false);
-  return <div className="fw-portrait"><div className="fw-circle"/>{!missing && <img src="/portrait.webp" alt="Sunny Verma" onError={()=>setMissing(true)}/>} {missing && <span className="fw-monogram" aria-hidden="true">SV.</span>}<span className="fw-spark" aria-hidden="true">✳</span></div>;
+  const [loaded,setLoaded] = useState(false);
+  useEffect(()=>{const image = new Image(); image.onload=()=>setLoaded(true); image.src="/portrait.webp";},[]);
+  return <div className="fw-portrait"><div className="fw-circle"/>{loaded && <img src="/portrait.webp" alt="Sunny Verma"/>} {!loaded && <span className="fw-monogram" aria-hidden="true">SV.</span>}<span className="fw-spark" aria-hidden="true">✳</span></div>;
 }
 
 const folders = [
@@ -25,10 +26,10 @@ export function FolderWorkspace() {
     const animations = Array.from(files.current.querySelectorAll<HTMLElement>(".fw-file")).map((card,i)=>{
       const rect = card.getBoundingClientRect();
       return card.animate([
-        { transform: `translate(${start.x-rect.left-rect.width/2}px,${start.y-rect.top-rect.height/2}px) scale(.15) rotate(${i%2?30:-30}deg)`, opacity:0 },
-        { transform:"translate(0,-12px) scale(1.04) rotate(2deg)",opacity:1,offset:.76 },
+        { transform: `translate(${start.x-rect.left-rect.width/2}px,${start.y-rect.top-rect.height/2}px) scale(.15) rotate(${i%2?30:-30}deg)`, opacity:0.8 },
+        { transform:"translate(0,-12px) scale(1.04) rotate(2deg)",opacity:1,offset:.82 },
         { transform:"none",opacity:1 }
-      ],{duration:650+i*40,delay:i*65,easing:"cubic-bezier(.2,.75,.25,1)",fill:"backwards"});
+      ],{duration:1250+i*60,delay:i*150,easing:"cubic-bezier(.25,.55,.25,1)",fill:"backwards"});
     });
     return ()=>animations.forEach(a=>a.cancel());
   },[active]);
