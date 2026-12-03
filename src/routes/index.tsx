@@ -4,14 +4,47 @@ import { profile, projects, certifications } from "@/data/portfolio";
 import "./bento.css";
 import { FolderWorkspace, HeroPortrait, Decorations } from "@/components/portfolio/folder-workspace";
 
+const siteUrl = "https://sv.sunnyv-in.workers.dev/";
+const seoTitle = "Sunny Verma | AI/ML Developer & Aspiring AI/ML Engineer in Delhi";
+const seoDescription = "Sunny Verma is a B.Tech AI & Machine Learning student and developer in Delhi, India. Explore AI projects, computer vision, Python, Flask, web development and certifications.";
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: siteUrl,
+  name: seoTitle,
+  description: seoDescription,
+  mainEntity: {
+    "@type": "Person",
+    "@id": siteUrl + "#person",
+    name: profile.name,
+    url: siteUrl,
+    image: siteUrl + "portrait.webp",
+    description: seoDescription,
+    sameAs: profile.links.map(link => link.href).filter(href => href.startsWith("https://")),
+    knowsAbout: ["Artificial Intelligence", "Machine Learning", "Computer Vision", "Python", "Flask", "OpenCV", "Web Development"],
+  },
+};
+
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [
-    { title: `${profile.name} — AI/ML Developer` },
-    { name: "description", content: profile.intro },
-    { property: "og:title", content: `${profile.name} — Portfolio` },
-    { property: "og:description", content: profile.intro },
-    { property: "og:type", content: "website" },
-  ] }),
+  head: () => ({
+    meta: [
+      { title: seoTitle },
+      { name: "description", content: seoDescription },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:title", content: seoTitle },
+      { property: "og:description", content: seoDescription },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: siteUrl },
+      { property: "og:site_name", content: "Sunny Verma Portfolio" },
+      { property: "og:image", content: siteUrl + "portrait.webp" },
+      { property: "og:image:alt", content: "Portrait of Sunny Verma" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: seoTitle },
+      { name: "twitter:description", content: seoDescription },
+      { name: "twitter:image", content: siteUrl + "portrait.webp" },
+    ],
+    links: [{ rel: "canonical", href: siteUrl }],
+  }),
   component: Index,
 });
 
@@ -55,6 +88,7 @@ function ContactForm() {
 
 function Index() {
   return <div className="nb-page" id="top">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema).replace(/</g, "\\u003c") }} />
     <a className="nb-skip" href="#main">Skip to content</a>
     <header className="nb-header">
       <a className="nb-logo" href="#top" aria-label="Sunny Verma home">SV<span>.</span></a>
