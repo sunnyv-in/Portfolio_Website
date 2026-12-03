@@ -2,10 +2,14 @@ import { useState, useRef, useLayoutEffect, useEffect } from "react";
 import { BookOpen, Code2, Folder, Award, FileText, ArrowUpRight, X } from "lucide-react";
 import { projects, projectDetails, certifications, skillGroups, timeline, aboutText } from "@/data/portfolio";
 
+export function Decorations({area}:{area:"hero"|"workspace"|"contact"}) {
+  return <div className={`nb-doodles nb-doodles-${area}`} aria-hidden="true">{Array.from({length:area==="workspace"?8:10},(_,i)=><i key={i}/>)}</div>;
+}
+
 export function HeroPortrait() {
   const [loaded,setLoaded] = useState(false);
   useEffect(()=>{const image = new Image(); image.onload=()=>setLoaded(true); image.src="/portrait.webp";},[]);
-  return <div className="fw-portrait"><div className="fw-circle"/>{loaded && <img src="/portrait.webp" alt="Sunny Verma"/>} {!loaded && <span className="fw-monogram" aria-hidden="true">SV.</span>}<span className="fw-spark" aria-hidden="true">✳</span></div>;
+  return <div className="fw-portrait"><div className="fw-circle"/>{loaded && <img src="/portrait.webp" alt="Sunny Verma"/>} {!loaded && <span className="fw-monogram" aria-hidden="true">SV.</span>}<svg className="fw-spark" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M51 8 47 92M9 45 92 54M18 15 80 84M18 83 82 17" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round"/></svg></div>;
 }
 
 const folders = [
@@ -39,6 +43,7 @@ export function FolderWorkspace() {
     return ()=>animations.forEach(a=>a.cancel());
   },[active]);
   return <section id="work" className="fw-workspace nb-panel">
+    <Decorations area="workspace"/>
     <div className="fw-bar"><span className="fw-dots" aria-hidden="true"><i/><i/><i/></span><strong>Portfolio / Files</strong><span>04 folders</span></div>
     <div className="fw-body" id="about">
       <div className="fw-heading"><h2>Explore my work.</h2><p>Open a folder to discover what's inside.</p></div>
