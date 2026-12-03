@@ -190,3 +190,23 @@ body:has(.nb-page),.nb-page { background:#f9f6ed; }
 @media(max-width:1000px){.nb-hero-final{grid-template-columns:1fr 1fr}.nb-hero-stats{grid-column:1/-1;flex-direction:row;padding:16px;justify-content:stretch;border-top:2px solid #151515}.nb-stat{flex:1}.fw-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}}
 @media(max-width:600px){.nb-hero-final{grid-template-columns:1fr}.fw-portrait{min-height:290px}.nb-hero-stats{flex-wrap:wrap}.nb-stat{min-width:100px}.nb-stat-location{flex-basis:100%}.fw-grid{gap:34px 13px}.fw-face{padding:12px;min-height:160px}.fw-files{grid-template-columns:1fr}.fw-bar{padding:12px}.fw-heading h2{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.fw-open{animation:none}.fw-folder:hover .fw-face,.fw-folder:focus-visible .fw-face{transform:none}}
+
+/* Scattered editorial cards, with room for the folder launch animation. */
+.fw-workspace,.fw-open{overflow:visible}
+.fw-open{border:0;background:transparent;animation:none}
+.fw-open header{border:2px solid #151515;border-radius:10px; background:#fffefa}
+.fw-files{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:24px;padding:30px 8px 20px;background:transparent}
+.fw-file{position:relative;box-shadow:4px 5px #151515;padding:22px;min-height:145px;background:#fffefa;transform:rotate(var(--tilt,0deg));}
+.fw-file:nth-child(6n+1){background:#ffda48;--tilt:-2deg}
+.fw-file:nth-child(6n+2){background:#fffefa;--tilt:1.5deg;margin-top:18px}
+.fw-file:nth-child(6n+3){background:#aee2c6;--tilt:-1deg}
+.fw-file:nth-child(6n+4){background:#ffc4de;--tilt:1deg}
+.fw-file:nth-child(6n+5){background:#b9a5f4;--tilt:-1.5deg;margin-top:14px}
+.fw-file:nth-child(6n+6){background:#e2edff;--tilt:2deg}
+.fw-file:hover,.fw-file:focus-within{transform:rotate(0);z-index:3}
+.fw-file>svg{width:34px;height:34px;padding:6px;border:2px solid #151515;border-radius:8px;background:#fffefa}
+.fw-file h4{font-size:clamp(18px,2vw,24px)}
+.fw-bar{border-radius:10px 10px 0 0}
+@media(max-width:900px){.fw-files{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fw-files{grid-template-columns:1fr;gap:16px}.fw-file{margin-top:0!important;--tilt:0deg}}
+@media(prefers-reduced-motion:reduce){.fw-file{transform:none!important}}
