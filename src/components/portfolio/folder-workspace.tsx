@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useLayoutEffect } from "react";
 import { BookOpen, Code2, Folder, Award, FileText, ArrowUpRight, X } from "lucide-react";
 import { projects, projectDetails, certifications, skillGroups, timeline, aboutText } from "@/data/portfolio";
 
@@ -17,17 +17,32 @@ type FolderId = typeof folders[number]["id"];
 export function FolderWorkspace() {
   const [active,setActive] = useState<FolderId|null>(null);
   const selected = folders.find(f=>f.id===active);
+  const origin = useRef<{x:number;y:number}|null>(null);
+  const files = useRef<HTMLDivElement>(null);
+  useLayoutEffect(()=>{
+    if (!active || !files.current || !origin.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = origin.current;
+    const animations = Array.from(files.current.querySelectorAll<HTMLElement>(".fw-file")).map((card,i)=>{
+      const rect = card.getBoundingClientRect();
+      return card.animate([
+        { transform: `translate(${start.x-rect.left-rect.width/2}px,${start.y-rect.top-rect.height/2}px) scale(.15) rotate(${i%2?30:-30}deg)`, opacity:0 },
+        { transform:"translate(0,-12px) scale(1.04) rotate(2deg)",opacity:1,offset:.76 },
+        { transform:"none",opacity:1 }
+      ],{duration:650+i*40,delay:i*65,easing:"cubic-bezier(.2,.75,.25,1)",fill:"backwards"});
+    });
+    return ()=>animations.forEach(a=>a.cancel());
+  },[active]);
   return <section id="work" className="fw-workspace nb-panel">
     <div className="fw-bar"><span className="fw-dots" aria-hidden="true"><i/><i/><i/></span><strong>Portfolio / Files</strong><span>04 folders</span></div>
     <div className="fw-body" id="about">
       <div className="fw-heading"><h2>Explore my work.</h2><p>Open a folder to discover what's inside.</p></div>
-      <div className="fw-grid">{folders.map(f=><button key={f.id} type="button" className={`fw-folder fw-${f.color}`} aria-expanded={active===f.id} aria-controls="fw-contents" onClick={()=>setActive(active===f.id?null:f.id)}>
+      <div className="fw-grid">{folders.map(f=><button key={f.id} type="button" className={`fw-folder fw-${f.color}`} aria-expanded={active===f.id} aria-controls="fw-contents" onClick={(event)=>{const rect=event.currentTarget.getBoundingClientRect();origin.current={x:rect.left+rect.width/2,y:rect.top+rect.height/3};setActive(active===f.id?null:f.id)}}>
         <span className="fw-tab"/><span className="fw-papers" aria-hidden="true"><i/><i/><i/></span>
         <span className="fw-face"><span className="fw-icon"><f.icon size={30}/></span><span className="fw-count">{f.count}</span><strong>{f.title}</strong><ArrowUpRight className="fw-arrow" size={20}/></span>
       </button>)}</div>
       <div id="fw-contents">{selected && <div className="fw-open" key={selected.id}>
         <header><h3><selected.icon size={22}/> {selected.title}</h3><button type="button" onClick={()=>setActive(null)} aria-label="Close folder"><X size={22}/></button></header>
-        <div className="fw-files">
+        <div className="fw-files" ref={files}>
           {active==="learning" && <><article className="fw-file"><BookOpen/><h4>About me</h4><p>{aboutText}</p></article>{timeline.map(item=><article className="fw-file" key={item.title}><FileText/><h4>{item.title}</h4><p>{item.meta} · {item.when}</p></article>)}</>}
           {active==="toolkit" && skillGroups.map(group=><article className="fw-file" key={group.title}><Code2/><h4>{group.title}</h4><p>{group.items.join(" · ")}</p></article>)}
           {active==="projects" && projects.map((p,i)=><article className="fw-file" key={p.id}><Folder/><p className="nb-kicker">{p.category} / {p.year}</p><h4>{p.name}</h4><p>{p.description}</p><p className="nb-tech">{p.tech.join(" · ")}</p>{projectDetails[i] && i<2 && <details><summary>Technical details</summary><ul>{projectDetails[i].points.map(point=><li key={point}>{point}</li>)}</ul></details>}{(p.githubUrl||p.projectUrl)&&<a href={p.projectUrl||p.githubUrl} target="_blank" rel="noreferrer">View project ↗</a>}</article>)}
