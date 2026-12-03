@@ -29,6 +29,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: seoTitle },
+      { name: "google-site-verification", content: "CSWEA8KQu3qzq31T0d3ut9HEzHDJiDOSBfOcgoJosqw" },
       { name: "description", content: seoDescription },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: seoTitle },
