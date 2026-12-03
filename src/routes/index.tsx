@@ -45,9 +45,9 @@ function ContactForm() {
     }
   }
   return <form className="nb-form" onSubmit={submit}>
-    <label>Name<input name="name" autoComplete="name" required disabled={busy}/></label>
-    <label>Email<input name="email" type="email" autoComplete="email" required disabled={busy}/></label>
-    <label>Message<textarea name="message" rows={4} required disabled={busy}/></label>
+    <label><span className="nb-field-label">Name</span><input name="name" placeholder="Name" autoComplete="name" required disabled={busy}/></label>
+    <label><span className="nb-field-label">Email</span><input name="email" placeholder="Email" type="email" autoComplete="email" required disabled={busy}/></label>
+    <label><span className="nb-field-label">Your message</span><textarea name="message" placeholder="Your message" rows={4} required disabled={busy}/></label>
     <button className="nb-button nb-primary" disabled={busy} type="submit">{busy ? "Sending…" : "Send message ↗"}</button>
     <p role="status" aria-live="polite">{status}</p>
   </form>;
@@ -58,7 +58,7 @@ function Index() {
     <a className="nb-skip" href="#main">Skip to content</a>
     <header className="nb-header">
       <a className="nb-logo" href="#top" aria-label="Sunny Verma home">SV<span>.</span></a>
-      <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <nav className="nb-nav" aria-label="Main navigation"><a href="#work"><span aria-hidden="true">01</span> Work</a><a href="#about"><span aria-hidden="true">02</span> About</a><a href="#contact"><span aria-hidden="true">03</span> Contact</a></nav>
       <a className="nb-resume" href="/resume.pdf" target="_blank" rel="noreferrer">Résumé ↗</a>
     </header>
     <main id="main" className="nb-main">
@@ -72,7 +72,7 @@ function Index() {
         </div>
         <HeroPortrait />
         <div className="nb-hero-stats">
-          <a href="#work" className="nb-stat nb-stat-mint"><span className="nb-avatar-sticker" aria-hidden="true"><img className="nb-avatar-image" src="/avatar-peek.webp" alt="" onError={(event)=>{if (!event.currentTarget.src.endsWith("/avatar.webp")) event.currentTarget.src="/avatar.webp"; else event.currentTarget.style.visibility="hidden";}}/><svg className="nb-avatar-rays" viewBox="0 0 42 54" fill="none"><path d="m31 8 7 13M10 21l17 9M5 41l18 1" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg></span><strong>{String(projects.length).padStart(2,"0")}</strong><span>Projects</span><span className="nb-stat-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M3 6h7l2 3h9v11H3z"/><path d="M3 9h9"/></svg></span></a>
+          <a href="#work" className="nb-stat nb-stat-mint"><span className="nb-avatar-sticker" aria-hidden="true"><img className="nb-avatar-image" src="/avatar-new.png" alt="" onError={(event)=>{if (!event.currentTarget.src.endsWith("/avatar-peek.webp")) event.currentTarget.src="/avatar-peek.webp"; else event.currentTarget.style.visibility="hidden";}}/><svg className="nb-avatar-rays" viewBox="0 0 42 54" fill="none"><path d="m31 8 7 13M10 21l17 9M5 41l18 1" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg></span><strong>{String(projects.length).padStart(2,"0")}</strong><span>Projects</span><span className="nb-stat-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><path d="M3 6h7l2 3h9v11H3z"/><path d="M3 9h9"/></svg></span></a>
           <a href="#work" className="nb-stat nb-stat-pink"><strong>{String(certifications.length).padStart(2,"0")}</strong><span>Credentials</span><span className="nb-stat-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8 14-3 8 5-2 2 2 2-2 5 2-3-8"/></svg></span></a>
           <div className="nb-stat nb-stat-location"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Delhi, India</div>
         </div>
@@ -80,10 +80,19 @@ function Index() {
       <FolderWorkspace />
       <section id="contact" className="nb-section nb-panel nb-contact">
         <Decorations area="contact" />
-        <div className="nb-contact-intro"><p className="nb-kicker">03 / CONTACT</p><h2>Let's build<br/>something.</h2><p>Open to opportunities, collaborations and conversations about technology.</p><div className="nb-social">{profile.links.map(link=><a key={link.label} href={link.href} target={link.label==="Email"?undefined:"_blank"} rel="noreferrer">{link.label} ↗</a>)}</div></div>
-        <div className="nb-contact-form-card"><ContactForm/></div>
+        <div className="nb-contact-left">
+          <p className="nb-kicker">03 / CONTACT</p>
+          <h2>Get in touch.</h2>
+          <p>Open to opportunities, collaborations and conversations about technology.</p>
+          <ContactForm/>
+        </div>
+        <div className="nb-contact-links">
+          <a className="nb-contact-tile nb-email-tile" href={`mailto:${profile.email}`}><strong>Email me</strong><span>{profile.email}</span><span className="nb-tile-arrow" aria-hidden="true">↗</span></a>
+          <a className="nb-contact-tile nb-phone-tile" href={`tel:${profile.phone.replace(/\s/g,"")}`}><strong>Call me</strong><span>{profile.phone}</span><span className="nb-tile-arrow" aria-hidden="true">↗</span></a>
+          {profile.links.filter(link=>link.label!=="Email").map(link=><a key={link.label} className={`nb-contact-tile nb-social-tile nb-social-${link.label.toLowerCase()}`} href={link.href} target="_blank" rel="noreferrer"><strong>{link.label}</strong><span aria-hidden="true">↗</span></a>)}
+        </div>
       </section>
     </main>
-    <footer className="nb-footer"><span>© {new Date().getFullYear()} {profile.name}</span><a href="#top">Back to top ↑</a></footer>
+    <footer className="nb-footer"><span>© {new Date().getFullYear()} {profile.name} <span className="nb-footer-rights">· All rights reserved</span></span><a className="nb-footer-top" href="#top">Back to top ↑</a></footer>
   </div>;
 }
