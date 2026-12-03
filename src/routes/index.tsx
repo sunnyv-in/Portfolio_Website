@@ -61,7 +61,7 @@ function Index() {
       <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
       <a className="nb-resume" href="/resume.pdf" target="_blank" rel="noreferrer">Résumé ↗</a>
     </header>
-    <main id="main" className="nb-main">
+    <main id="main" className="nb-main"><div className="nb-doodles" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
       <section className="nb-hero nb-hero-final" aria-label="Introduction">
         <div className="nb-panel nb-intro">
           <p className="nb-kicker">PORTFOLIO / DELHI, INDIA</p><span className="nb-hero-star" aria-hidden="true">✳</span>
@@ -71,7 +71,7 @@ function Index() {
           <div className="nb-actions"><a className="nb-button nb-primary" href="#work">Explore work ↘</a><a className="nb-button" href="#contact">Get in touch ↗</a></div>
         </div>
         <HeroPortrait />
-        <div className="nb-hero-stats">
+        <div className="nb-hero-stats"><div className="nb-avatar-sticker" aria-hidden="true"/>
           <a href="#work" className="nb-stat nb-stat-mint"><strong>{String(projects.length).padStart(2,"0")}</strong><span>Projects</span><span aria-hidden="true">↗</span></a>
           <a href="#work" className="nb-stat nb-stat-pink"><strong>{String(certifications.length).padStart(2,"0")}</strong><span>Credentials</span><span aria-hidden="true">✳</span></a>
           <div className="nb-stat nb-stat-location">⌖ Delhi, India</div>
