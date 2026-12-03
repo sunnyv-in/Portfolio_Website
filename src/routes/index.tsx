@@ -63,14 +63,14 @@ function Index() {
     <main id="main" className="nb-main">
       <section className="nb-hero" aria-label="Introduction">
         <div className="nb-panel nb-intro">
-          <p className="nb-kicker">PORTFOLIO / DELHI, INDIA</p>
+          <p className="nb-kicker">PORTFOLIO / DELHI, INDIA</p><span className="nb-hero-star" aria-hidden="true">✳</span>
           <h1>Sunny<br/>Verma<span>.</span></h1>
-          <p className="nb-role">{profile.role}</p>
+          <p className="nb-role">{profile.role} <span aria-hidden="true">↗</span></p>
           <p className="nb-copy">{profile.intro}</p>
           <div className="nb-actions"><a className="nb-button nb-primary" href="#work">Explore work ↘</a><a className="nb-button" href="#contact">Get in touch ↗</a></div>
         </div>
         <div className="nb-side">
-          <div className="nb-panel nb-available"><p className="nb-kicker">CURRENT STATUS</p><span className="nb-dot" aria-hidden="true"/><h2>{profile.availability}</h2><p>{profile.tagline}</p></div>
+          <div className="nb-panel nb-available"><div className="nb-graphic" aria-hidden="true"><svg viewBox="0 0 280 150" fill="none"><defs><pattern id="nb-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#171815" strokeOpacity=".16"/></pattern></defs><rect width="280" height="150" fill="url(#nb-grid)"/><circle cx="140" cy="75" r="58" fill="#ffda48" stroke="#171815" strokeWidth="3"/><path d="M90 75h100M140 17c-38 28-38 88 0 116M140 17c38 28 38 88 0 116M99 40h82M99 110h82" stroke="#171815" strokeWidth="2"/><g transform="rotate(-12 140 75)"><rect x="73" y="53" width="134" height="44" rx="5" fill="#f9f6ed" stroke="#171815" strokeWidth="3"/><text x="140" y="81" textAnchor="middle" fill="#171815" fontSize="22" fontWeight="900" fontFamily="monospace">AI / ML</text></g><path d="M232 19v24m-12-12h24M43 110v20m-10-10h20" stroke="#171815" strokeWidth="3"/></svg></div><p className="nb-kicker">CURRENT STATUS</p><span className="nb-dot" aria-hidden="true"/><h2>{profile.availability}</h2><p>{profile.tagline}</p></div>
           <div className="nb-panel nb-numbers"><div><strong>{String(projects.length).padStart(2,"0")}</strong><span>Projects</span></div><div><strong>{String(certifications.length).padStart(2,"0")}</strong><span>Credentials</span></div></div>
         </div>
       </section>
