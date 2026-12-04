@@ -6,7 +6,7 @@ import { FolderWorkspace, HeroPortrait, Decorations } from "@/components/portfol
 
 const siteUrl = "https://sv.sunnyv-in.workers.dev/";
 const seoTitle = "Sunny Verma | AI/ML Developer in Delhi, India";
-const seoDescription = "B.Tech AI & Machine Learning student in Delhi building AI and web applications with Python, OpenCV, Flask and Gemini AI. Explore MediLens, projects and skills.";
+const seoDescription = "Sunny Verma is a B.Tech student in Artificial Intelligence and Machine Learning in Delhi. Explore his Python, computer vision and AI projects, including MediLens.";
 const profileSchema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",

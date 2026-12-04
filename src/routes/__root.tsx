@@ -88,14 +88,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
       // Browser tab title
       {
-        title: "Sunny Verma — AI/ML Developer",
+        title: "Sunny Verma | AI/ML Developer in Delhi, India",
       },
 
       // Search engine description
       {
         name: "description",
         content:
-          "Sunny Verma — AI/ML Developer building intelligent software, AI applications, and creative digital experiences.",
+          "Sunny Verma is a B.Tech student in Artificial Intelligence and Machine Learning in Delhi. Explore his Python, computer vision and AI projects, including MediLens.",
       },
 
       // Author
@@ -107,12 +107,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Open Graph
       {
         property: "og:title",
-        content: "Sunny Verma — AI/ML Developer",
+        content: "Sunny Verma | AI/ML Developer in Delhi, India",
       },
       {
         property: "og:description",
         content:
-          "Portfolio of Sunny Verma — AI/ML Developer building intelligent software, AI applications, and creative digital experiences.",
+          "Sunny Verma is a B.Tech student in Artificial Intelligence and Machine Learning in Delhi. Explore his Python, computer vision and AI projects, including MediLens.",
       },
       {
         property: "og:type",
