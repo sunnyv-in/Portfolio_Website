@@ -461,3 +461,6 @@ html:has(.nb-page){scrollbar-gutter:stable;overflow-anchor:none}
 }
 @media(max-width:600px){.nb-stat-mint .nb-avatar-sticker{width:83px;bottom:calc(100% - 12px)}.nb-nav a span{display:none}}
 @media(prefers-reduced-motion:reduce){.nb-header a,.nb-contact a,.nb-contact button{transition:none}}
+
+.fw-reading-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:.9rem;font-weight:700}.fw-reading-links a{text-decoration:underline;text-underline-offset:3px}
+.fw-reading-links a:focus-visible{outline:3px solid #151515;outline-offset:4px}

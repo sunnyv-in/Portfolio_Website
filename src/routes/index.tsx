@@ -5,8 +5,8 @@ import "./bento.css";
 import { FolderWorkspace, HeroPortrait, Decorations } from "@/components/portfolio/folder-workspace";
 
 const siteUrl = "https://sv.sunnyv-in.workers.dev/";
-const seoTitle = "Sunny Verma | AI/ML Developer & Aspiring AI/ML Engineer in Delhi";
-const seoDescription = "Sunny Verma is a B.Tech AI & Machine Learning student and developer in Delhi, India. Explore AI projects, computer vision, Python, Flask, web development and certifications.";
+const seoTitle = "Sunny Verma | AI/ML Developer in Delhi, India";
+const seoDescription = "B.Tech AI & Machine Learning student in Delhi building AI and web applications with Python, OpenCV, Flask and Gemini AI. Explore MediLens, projects and skills.";
 const profileSchema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -20,9 +20,21 @@ const profileSchema = {
     url: siteUrl,
     image: siteUrl + "portrait.webp",
     description: seoDescription,
+    jobTitle: profile.role,
+    affiliation: { "@type": "CollegeOrUniversity", name: "IIMT University" },
     sameAs: profile.links.map(link => link.href).filter(href => href.startsWith("https://")),
     knowsAbout: ["Artificial Intelligence", "Machine Learning", "Computer Vision", "Python", "Flask", "OpenCV", "Web Development"],
   },
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": siteUrl + "#website",
+  url: siteUrl,
+  name: "Sunny Verma",
+  alternateName: ["SunnyV", "Sunny Verma Portfolio"],
+  publisher: { "@id": siteUrl + "#person" },
 };
 
 export const Route = createFileRoute("/")({
@@ -36,7 +48,7 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: seoDescription },
       { property: "og:type", content: "website" },
       { property: "og:url", content: siteUrl },
-      { property: "og:site_name", content: "Sunny Verma Portfolio" },
+      { property: "og:site_name", content: "Sunny Verma" },
       { property: "og:image", content: siteUrl + "portrait.webp" },
       { property: "og:image:alt", content: "Portrait of Sunny Verma" },
       { name: "twitter:card", content: "summary" },
@@ -89,7 +101,7 @@ function ContactForm() {
 
 function Index() {
   return <div className="nb-page" id="top">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteSchema, profileSchema]).replace(/</g, "\\u003c") }} />
     <a className="nb-skip" href="#main">Skip to content</a>
     <header className="nb-header">
       <a className="nb-logo" href="#top" aria-label="Sunny Verma home">SV<span>.</span></a>

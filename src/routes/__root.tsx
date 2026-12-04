@@ -151,8 +151,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       // Sunny Verma custom favicon
       {
         rel: "icon",
-        href: "/sunny-favicon.png",
-        type: "image/png",
+        href: "/sv-favicon.svg",
+        type: "image/svg+xml",
+        sizes: "any",
       },
     ],
   }),
