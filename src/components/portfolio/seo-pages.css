@@ -1,0 +1,17 @@
+.fw-reading-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:.9rem;font-weight:700}.fw-reading-links a{text-decoration:underline;text-underline-offset:3px}
+.nb-page .sv-reading{color:#151515;font-family:Inter,system-ui,sans-serif;padding:26px clamp(16px,3vw,40px) clamp(16px,3vw,40px);line-height:1.65}
+.nb-page .sv-reading main,.nb-page .sv-reading footer{max-width:1100px;margin-inline:auto}
+.sv-reading-related{display:flex;gap:18px;flex-wrap:wrap;font-weight:800}
+.sv-reading-hero,.sv-reading-content section{border:2px solid #151515;border-radius:14px;box-shadow:6px 6px #151515;padding:clamp(20px,4vw,46px);background:#fffefa}
+.sv-reading-hero{background:#ffda48;margin-bottom:30px}.sv-reading-kicker{font:700 13px/1.4 monospace;letter-spacing:.08em}
+.nb-page .sv-reading h1{font-size:clamp(38px,6vw,78px);font-weight:900;line-height:1.05;letter-spacing:-.05em;margin:12px 0 20px;overflow-wrap:anywhere}
+.nb-page .sv-reading h2{font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.2;margin:0 0 14px;letter-spacing:-.035em}
+.nb-page .sv-reading h3{font-size:20px;font-weight:800;margin-top:16px}.nb-page .sv-reading p{margin:10px 0}.sv-reading-content{display:grid;gap:24px}
+.sv-reading-content section:nth-child(3n+2){background:#e6defb}.sv-reading-content section:nth-child(3n+3){background:#d3f2e2}
+.nb-page .sv-reading ul{list-style:disc;padding-left:23px;margin:12px 0}.nb-page .sv-reading li{margin:7px 0}
+.nb-page .sv-reading .sv-reading-tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}.sv-reading-tags li{border:2px solid #151515;border-radius:6px;padding:5px 12px;background:#fffefa;font-weight:700}
+.nb-page .sv-reading a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.nb-page .sv-reading a:focus-visible,.fw-reading-links a:focus-visible{outline:3px solid #151515;outline-offset:4px}
+.sv-reading-portrait{float:right;object-fit:contain;background:#b9a5f4;border:2px solid;border-radius:12px;margin:0 0 12px 20px;width:min(30%,180px);height:auto}
+.sv-reading-related{margin:35px 0}.nb-page .sv-reading footer{border-top:2px solid;padding:18px 0;font-size:14px}
+@media(max-width:520px){.sv-reading-content section{padding:20px}.sv-reading-portrait{float:none;width:140px;margin:0 0 10px}}

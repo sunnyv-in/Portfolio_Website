@@ -26,6 +26,10 @@ export const profile = {
       href: "https://linkedin.com/in/sunny-verma-034807270",
     },
     {
+      label: "Instagram",
+      href: "https://www.instagram.com/sunnyv.io/",
+    },
+    {
       label: "Email",
       href: "mailto:vermasunny012005@gmail.com",
     },

@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://sv.sunnyv-in.workers.dev/sitemap.xml
