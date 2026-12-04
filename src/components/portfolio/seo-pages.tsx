@@ -68,3 +68,18 @@ export function ProjectReadingPage({ id }: { id: "medilens" | "best-control" }) 
     <section><h2>What this project demonstrates</h2><p>{story.learning}</p><p>{story.limitation}</p>{project.githubUrl && <a href={project.githubUrl}>Source code ↗</a>}{project.projectUrl && <a href={project.projectUrl}>Live project ↗</a>}</section>
   </ReadingPage>;
 }
+
+/** Compact detail pages for the remaining projects, based on the existing portfolio data. */
+export function SmallProjectPage({ id }: { id: string }) {
+  const project = projects.find(item => item.id === id)!;
+  return <ReadingPage label={project.category + " / " + project.year} title={project.name} intro={project.description}>
+    <section><h2>Project overview</h2><p>{project.description}</p><p>Developer: <a href="/about">{profile.name}</a> · {project.year}</p><p>Role: {project.role}</p></section>
+    <section><h2>Technology stack</h2><ul className="sv-reading-tags">{project.tech.map(tech => <li key={tech}>{tech}</li>)}</ul>
+    {project.githubUrl && <p><a href={project.githubUrl}>Source code ↗</a></p>}{project.projectUrl && <p><a href={project.projectUrl}>Live project ↗</a></p>}</section>
+    <section><h2>Explore more projects</h2><ul>{projects.filter(item => item.id !== id).map(item => <li key={item.id}><a href={`/projects/${item.id}`}>{item.name} ↗</a></li>)}</ul></section>
+  </ReadingPage>;
+}
+export function smallProjectHead(id: string) {
+  const project = projects.find(item => item.id === id)!;
+  return pageHead("/projects/" + id, project.name + " | Sunny Verma", project.description);
+}

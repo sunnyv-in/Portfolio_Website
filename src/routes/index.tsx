@@ -105,7 +105,7 @@ function Index() {
     <a className="nb-skip" href="#main">Skip to content</a>
     <header className="nb-header">
       <a className="nb-logo" href="#top" aria-label="Sunny Verma home">SV<span>.</span></a>
-      <nav className="nb-nav" aria-label="Main navigation"><a href="#work"><span aria-hidden="true">01</span> Work</a><a href="#about"><span aria-hidden="true">02</span> About</a><a href="#contact"><span aria-hidden="true">03</span> Contact</a></nav>
+      <nav className="nb-nav" aria-label="Main navigation"><a href="#work"><span aria-hidden="true">01</span> Work</a><a href="/about"><span aria-hidden="true">02</span> About</a><a href="#contact"><span aria-hidden="true">03</span> Contact</a></nav>
       <a className="nb-resume" href="/resume.pdf" target="_blank" rel="noreferrer">Résumé ↗</a>
     </header>
     <main id="main" className="nb-main">
