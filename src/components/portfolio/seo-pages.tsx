@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { profile, projects, projectDetails } from "@/data/portfolio";
+import { PortfolioHeader } from "./portfolio-header";
 import "./seo-pages.css";
 
 const base = "https://sv.sunnyv-in.workers.dev";
@@ -25,12 +26,10 @@ export function pageHead(path: string, title: string, description: string) {
 }
 
 export function ReadingPage({ label, title, intro, children }: { label: string; title: string; intro: string; children: ReactNode }) {
-  return <div className="sv-reading">
-    <header className="sv-reading-header">
-      <a className="sv-reading-logo" href="/" aria-label="Sunny Verma home">SV.</a>
-      <nav aria-label="Main navigation"><a href="/#work">Work</a><a href="/about">About</a><a href="/#contact">Contact</a></nav>
-      <a className="sv-reading-button" href="/resume.pdf">Résumé ↗</a>
-    </header>
+  return <div className="nb-page" id="top">
+    <a className="nb-skip" href="#main">Skip to content</a>
+    <PortfolioHeader />
+    <div className="sv-reading">
     <main id="main">
       <section className="sv-reading-hero"><p className="sv-reading-kicker">{label}</p><h1>{title}</h1><p>{intro}</p></section>
       <div className="sv-reading-content">{children}</div>
@@ -39,6 +38,7 @@ export function ReadingPage({ label, title, intro, children }: { label: string; 
       </nav>
     </main>
     <footer>© {new Date().getFullYear()} {profile.name} · <a href="/#contact">Get in touch ↗</a></footer>
+    </div>
   </div>;
 }
 

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent } from "react";
 import { profile, projects, certifications } from "@/data/portfolio";
-import "./bento.css";
+import { PortfolioHeader } from "@/components/portfolio/portfolio-header";
 import { FolderWorkspace, HeroPortrait, Decorations } from "@/components/portfolio/folder-workspace";
 
 const siteUrl = "https://sv.sunnyv-in.workers.dev/";
@@ -103,11 +103,7 @@ function Index() {
   return <div className="nb-page" id="top">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([websiteSchema, profileSchema]).replace(/</g, "\\u003c") }} />
     <a className="nb-skip" href="#main">Skip to content</a>
-    <header className="nb-header">
-      <a className="nb-logo" href="#top" aria-label="Sunny Verma home">SV<span>.</span></a>
-      <nav className="nb-nav" aria-label="Main navigation"><a href="#work"><span aria-hidden="true">01</span> Work</a><a href="/about"><span aria-hidden="true">02</span> About</a><a href="#contact"><span aria-hidden="true">03</span> Contact</a></nav>
-      <a className="nb-resume" href="/resume.pdf" target="_blank" rel="noreferrer">Résumé ↗</a>
-    </header>
+    <PortfolioHeader home />
     <main id="main" className="nb-main">
       <section className="nb-hero nb-hero-final" aria-label="Introduction">
         <Decorations area="hero" />
